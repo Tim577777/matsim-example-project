@@ -2,6 +2,30 @@
 
 A small example of how to use MATSim as a library.
 
+## Paris Cycling Simulation
+
+### Quick Start - Run Simulation
+
+**Easiest way (GUI - Recommended):**
+```bash
+# First build the JAR (if not already built)
+./mvnw clean package
+
+# Then run GUI
+java -jar matsim-example-project-0.0.1-SNAPSHOT.jar
+```
+In the GUI: Select `scenarios/paris_small/config.xml` and click "Run".
+
+**Command line (alternative):**
+```bash
+./mvnw exec:java -Dexec.mainClass="org.matsim.project.paris.RunParisCyclingSimulation"
+```
+
+**Note:** Make sure `network.xml` and `population_v3.xml` exist in `scenarios/paris_small/` before running.
+If they don't exist, generate them first (see `scenarios/paris_small/README.md` for details).
+
+For detailed instructions, see `scenarios/paris_small/README.md`.
+
 By default, this project uses the latest (pre-)release. In order to use a different version, edit `pom.xml`.
 
 A recommended directory structure is as follows:
