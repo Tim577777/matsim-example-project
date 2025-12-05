@@ -36,7 +36,7 @@
 		<param name="endTime" value="30:00:00" />
 		<param name="flowCapacityFactor" value="1.0" />
 		<param name="storageCapacityFactor" value="1.0" />
-		<param name="mainModes" value="bike" />
+		<param name="mainMode" value="bike" />
 	</module>
 
     <!-- ================= ROUTING =============== -->
@@ -45,20 +45,6 @@
         <param name="networkModes" value="bike" />
     </module>
 
-    <!-- ================= PLANSCALCROUTE ======== -->
-    <!-- Leave this empty for bike so it is NOT teleported -->
-    <module name="planscalcroute">
-        <!--
-        If later you want teleported walk/PT, you can add:
-
-        <parameterset type="modeRoutingParams">
-            <param name="mode" value="walk" />
-            <param name="teleportedModeSpeed" value="1.34" />
-        </parameterset>
-
-        but DO NOT add bike here.
-        -->
-    </module>
 
     <!-- ================= SCORING =============== -->
     <module name="scoring">

@@ -32,8 +32,8 @@ from pyproj import Transformer
 # ============================================================
 
 # Input files
-SEGMENTS_CSV = "../SectionGraphParis.csv"              # has id, geometry, road_type, etc.
-STATS_CSV    = "../SectionStatsParis2024Monthly.csv" # has section_id, onward_frequency, ...
+SEGMENTS_CSV = "SectionGraphParis.csv"              # has id, geometry, road_type, etc.
+STATS_CSV    = "SectionStatsParis2024Monthly.csv" # has section_id, onward_frequency, ...
 
 # Output MATSim population
 OUTPUT_POP   = "population_cyclists.xml"
