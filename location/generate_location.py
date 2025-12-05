@@ -389,7 +389,7 @@ for _, row in df.iterrows():
                 candidate = weighted_sample(same_class, "destination_score", exclude_id=row[SEGMENT_ID_COL])
                 if candidate is None:
                     candidate = row
-                ox, oy = random_point_along_linestring(candidate["geom"])
+                dx, dy = random_point_along_linestring(candidate["geom"])
 
             add_person(pid, (ox, oy), (dx, dy), depart)
 
