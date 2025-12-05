@@ -10,6 +10,7 @@ echo ""
 # Set headless mode and run with Maven
 export MAVEN_OPTS="-Djava.awt.headless=true -Xmx4G"
 
+./mvnw clean compile
 mvn exec:java -Dexec.mainClass="org.matsim.project.paris.RunParisCyclingSimulation" \
     -Dexec.args="" \
     -Djava.awt.headless=true

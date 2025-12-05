@@ -2,68 +2,95 @@
 <!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
 <config>
 
-	<module name="global">
-		<param name="randomSeed" value="12345" />
-		<param name="coordinateSystem" value="EPSG:4326" />
-	</module>
+    <!-- ================= GLOBAL ================= -->
+    <module name="global">
+        <param name="randomSeed" value="12345" />
+        <!-- your network & plans are in lon/lat -->
+        <param name="coordinateSystem" value="EPSG:4326" />
+    </module>
 
-	<module name="network">
-		<param name="inputNetworkFile" value="network.xml" />
-		<param name="inputCRS" value="EPSG:4326" />
-	</module>
+    <!-- ================= NETWORK ================= -->
+    <module name="network">
+        <param name="inputNetworkFile" value="network.xml" />
+        <param name="inputCRS" value="EPSG:4326" />
+    </module>
 
-	<module name="plans">
-		<param name="inputPlansFile" value="population_v3.xml" />
-		<param name="inputCRS" value="EPSG:4326" />
-	</module>
+    <!-- ================= PLANS ================== -->
+    <module name="plans">
+        <param name="inputPlansFile" value="population_cyclists.xml" />
+        <param name="inputCRS" value="EPSG:4326" />
+    </module>
 
-	<module name="controller">
-		<param name="outputDirectory" value="./output" />
-		<param name="lastIteration" value="2" />
-	</module>
+    <!-- ================= CONTROLLER ============= -->
+    <module name="controller">
+        <param name="outputDirectory" value="./output" />
+        <!-- a few iterations so routing can adapt -->
+        <param name="lastIteration" value="5" />
+        <!-- Optional: overwrite old results -->
+        <param name="overwriteFiles" value="deleteDirectoryIfExists" />
+    </module>
 
-	<module name="scoring">
-		<param name="lateArrival" value="-18" />
-		<param name="earlyDeparture" value="-1" />
-		<param name="performing" value="+6" />
-		<param name="traveling" value="-6" />
-		<parameterset type="activityParams" >
-			<param name="activityType" value="home" />
-			<param name="typicalDuration" value="12:00:00" />
-		</parameterset>
-		<parameterset type="activityParams" >
-			<param name="activityType" value="work" />
-			<param name="typicalDuration" value="08:00:00" />
-		</parameterset>
-		<parameterset type="activityParams" >
-			<param name="activityType" value="shopping" />
-			<param name="typicalDuration" value="01:00:00" />
-		</parameterset>
-		<parameterset type="activityParams" >
-			<param name="activityType" value="leisure" />
-			<param name="typicalDuration" value="02:00:00" />
-		</parameterset>
-	</module>
-	
-	<module name="replanning">
-		<parameterset type="strategysettings" >
-			<param name="strategyName" value="ReRoute" />
-			<param name="weight" value="1.0" />
-		</parameterset>
-	</module>
-
-	<module name="qsim">
+    <!-- ================= QSIM =================== -->
+    <module name="qsim">
 		<param name="startTime" value="00:00:00" />
 		<param name="endTime" value="30:00:00" />
 		<param name="flowCapacityFactor" value="1.0" />
 		<param name="storageCapacityFactor" value="1.0" />
+		<param name="mainModes" value="bike" />
 	</module>
 
-	<!-- Note: Network-based routing requires fully connected network -->
-	<!-- For now, using teleportation (default) - shopping/leisure activities still provide improvement -->
-	<!-- <module name="routing">
-		<param name="networkModes" value="bike" />
-	</module> -->
+    <!-- ================= ROUTING =============== -->
+    <module name="routing">
+        <!-- IMPORTANT: bike is a NETWORK MODE, not teleported -->
+        <param name="networkModes" value="bike" />
+    </module>
+
+    <!-- ================= PLANSCALCROUTE ======== -->
+    <!-- Leave this empty for bike so it is NOT teleported -->
+    <module name="planscalcroute">
+        <!--
+        If later you want teleported walk/PT, you can add:
+
+        <parameterset type="modeRoutingParams">
+            <param name="mode" value="walk" />
+            <param name="teleportedModeSpeed" value="1.34" />
+        </parameterset>
+
+        but DO NOT add bike here.
+        -->
+    </module>
+
+    <!-- ================= SCORING =============== -->
+    <module name="scoring">
+
+        <!-- Bike leg scoring -->
+        <parameterset type="modeParams">
+            <param name="mode" value="bike" />
+            <param name="constant" value="0.0" />
+            <param name="marginalUtilityOfTraveling_util_hr" value="-6" />
+            <param name="marginalUtilityOfDistance_util_m" value="-0.0002" />
+            <param name="monetaryDistanceRate" value="0.0" />
+        </parameterset>
+
+        <!-- home activity (start) -->
+        <parameterset type="activityParams">
+            <param name="activityType" value="home" />
+            <param name="typicalDuration" value="12:00:00" />
+        </parameterset>
+
+        <!-- visit activity (end) – matches your generated plans -->
+        <parameterset type="activityParams">
+            <param name="activityType" value="visit" />
+            <param name="typicalDuration" value="01:00:00" />
+        </parameterset>
+    </module>
+
+    <!-- ================= REPLANNING ============ -->
+    <module name="replanning">
+        <parameterset type="strategysettings">
+            <param name="strategyName" value="ReRoute" />
+            <param name="weight" value="1.0" />
+        </parameterset>
+    </module>
 
 </config>
-

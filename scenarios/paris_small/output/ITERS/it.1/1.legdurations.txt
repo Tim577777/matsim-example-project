@@ -1,9 +1,0 @@
-pattern	0+	5+	10+	15+	20+	25+	30+	35+	40+	45+	50+	55+	60+
-home---work	5000	0	0	0	0	0	0	0	0	0	0	0	0
-leisure---home	533	0	0	0	0	0	0	0	0	0	0	0	0
-shopping---home	996	0	0	0	0	0	0	0	0	0	0	0	0
-work---home	3471	0	0	0	0	0	0	0	0	0	0	0	0
-work---leisure	533	0	0	0	0	0	0	0	0	0	0	0	0
-work---shopping	996	0	0	0	0	0	0	0	0	0	0	0	0
-
-average leg duration: 0.0 seconds = 00:00:00
