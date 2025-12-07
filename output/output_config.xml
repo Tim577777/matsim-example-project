@@ -103,7 +103,7 @@
 		<param name="insistingOnUsingDeprecatedFacilitiesAttributeFile" value="false" />
 	</module>
 	<module name="global" >
-		<param name="coordinateSystem" value="EPSG:4326" />
+		<param name="coordinateSystem" value="EPSG:2154" />
 		<param name="defaultDelimiter" value=";" />
 		<param name="insistingOnDeprecatedConfigVersion" value="true" />
 		<!-- "global" number of threads.  This number is used, e.g., for replanning, but NOT in QSim.  This can typically be set to as many cores as you have available, or possibly even slightly more. -->
@@ -134,7 +134,7 @@
 	</module>
 	<module name="network" >
 		<!-- (deprecated: rather express CRS in file) The Coordinates Reference System in which the coordinates are expressed in the input file. At import, the coordinates will be converted to the coordinate system defined in "global", and willbe converted back at export. If not specified, no conversion happens. -->
-		<param name="inputCRS" value="EPSG:4326" />
+		<param name="inputCRS" value="null" />
 		<param name="inputChangeEventsFile" value="null" />
 		<param name="inputNetworkFile" value="network.xml" />
 		<param name="laneDefinitionsFile" value="null" />
@@ -150,7 +150,7 @@
 		<!-- Possible values: reject,useMainModeIdentifier -->
 		<param name="handlingOfPlansWithoutRoutingMode" value="reject" />
 		<!-- The Coordinates Reference System in which the coordinates are expressed in the input file. At import, the coordinates will be converted to the coordinate system defined in "global", and willbe converted back at export. If not specified, no conversion happens. -->
-		<param name="inputCRS" value="EPSG:4326" />
+		<param name="inputCRS" value="null" />
 		<param name="inputPersonAttributesFile" value="null" />
 		<param name="inputPlansFile" value="population_cyclists.xml" />
 		<param name="insistingOnUsingDeprecatedPersonAttributeFile" value="false" />
@@ -426,6 +426,18 @@
 				<param name="priority" value="1.0" />
 				<param name="scoringThisActivityAtAll" value="true" />
 				<param name="typicalDuration" value="01:00:00" />
+				<param name="typicalDurationScoreComputation" value="relative" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="work" />
+				<param name="closingTime" value="undefined" />
+				<param name="earliestEndTime" value="undefined" />
+				<param name="latestStartTime" value="undefined" />
+				<param name="minimalDuration" value="undefined" />
+				<param name="openingTime" value="undefined" />
+				<param name="priority" value="1.0" />
+				<param name="scoringThisActivityAtAll" value="true" />
+				<param name="typicalDuration" value="08:00:00" />
 				<param name="typicalDurationScoreComputation" value="relative" />
 			</parameterset>
 			<parameterset type="activityParams" >

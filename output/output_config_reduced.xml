@@ -8,17 +8,13 @@
 		<param name="overwriteFiles" value="deleteDirectoryIfExists" />
 	</module>
 	<module name="global" >
-		<param name="coordinateSystem" value="EPSG:4326" />
+		<param name="coordinateSystem" value="EPSG:2154" />
 		<param name="randomSeed" value="12345" />
 	</module>
 	<module name="network" >
-		<!-- (deprecated: rather express CRS in file) The Coordinates Reference System in which the coordinates are expressed in the input file. At import, the coordinates will be converted to the coordinate system defined in "global", and willbe converted back at export. If not specified, no conversion happens. -->
-		<param name="inputCRS" value="EPSG:4326" />
 		<param name="inputNetworkFile" value="network.xml" />
 	</module>
 	<module name="plans" >
-		<!-- The Coordinates Reference System in which the coordinates are expressed in the input file. At import, the coordinates will be converted to the coordinate system defined in "global", and willbe converted back at export. If not specified, no conversion happens. -->
-		<param name="inputCRS" value="EPSG:4326" />
 		<param name="inputPlansFile" value="population_cyclists.xml" />
 	</module>
 	<module name="qsim" >
@@ -93,6 +89,10 @@
 			<parameterset type="activityParams" >
 				<param name="activityType" value="visit" />
 				<param name="typicalDuration" value="01:00:00" />
+			</parameterset>
+			<parameterset type="activityParams" >
+				<param name="activityType" value="work" />
+				<param name="typicalDuration" value="08:00:00" />
 			</parameterset>
 			<parameterset type="activityParams" >
 				<param name="activityType" value="ride interaction" />

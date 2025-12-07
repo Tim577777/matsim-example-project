@@ -1,421 +1,408 @@
-#!/usr/bin/env python3
-"""
-Generate MATSim cyclist population using street attributes + counters.
-
-Inputs:
-  - SEGMENTS_CSV:  geometry + attributes of sections (id, geometry, road_type, etc.)
-  - STATS_CSV:     monthly counts (section_id, onward_frequency, backward_frequency, ...)
-
-Output:
-  - population_cyclists.xml.gz : MATSim population (activities: home -> visit, mode=bike)
-
-This version:
-  * Uses road_type, facilities, cyclability, section_length, flows
-  * Classifies streets as good origins / destinations / through-routes
-  * Generates:
-      - pass-through trips across the polygon
-      - origin→destination trips between plausible streets
-      - short local trips
-"""
-
 import pandas as pd
 import numpy as np
-import random
-import gzip
 from shapely import wkt
-from shapely.geometry import Polygon
-from lxml import etree
-from pyproj import Transformer
+from shapely.geometry import LineString
 
-# ============================================================
+# -----------------------------
 # CONFIG
-# ============================================================
+# -----------------------------
 
-# Input files
-SEGMENTS_CSV = "SectionGraphParis.csv"              # has id, geometry, road_type, etc.
-STATS_CSV    = "SectionStatsParis2024Monthly.csv" # has section_id, onward_frequency, ...
+LE_MARAIS_ARR = [
+    "1er Arrondissement",
+    "2e Arrondissement",
+    "3e Arrondissement",
+    "4e Arrondissement",
+]
 
-# Output MATSim population
-OUTPUT_POP   = "population_cyclists.xml"
+# Road-type base weights for origins and destinations
+ORIGIN_ROAD_WEIGHTS = {
+    "residential": 1.8,
+    "living_street": 2.0,
+    "pedestrian": 1.2,
+    "service": 0.7,
+    "primary": 0.4,
+    "secondary": 0.6,
+    "tertiary": 0.8,
+}
 
-# Column names
-SEGMENT_ID_COL = "id"
-STATS_ID_COL   = "section_id"
+DEST_ROAD_WEIGHTS = {
+    "residential": 0.7,
+    "living_street": 1.0,
+    "pedestrian": 1.8,   # shopping / central streets
+    "service": 0.9,
+    "primary": 1.2,
+    "secondary": 1.0,
+    "tertiary": 1.0,
+}
 
-# Demand scaling (0.1 = 10% sample)
-DEMAND_SCALE = 0.10
-
-# Time window for departures (in seconds)
-DEP_START = 7 * 3600   # 07:00
-DEP_END   = 10 * 3600  # 10:00
-
-# Coordinate systems: input geometry is lon/lat, network is EPSG:2154 (Lambert-93)
-TRANSFORMER = Transformer.from_crs("EPSG:4326", "EPSG:2154", always_xy=True)
-
-# Optional polygon filter (your Les Halles / Le Marais patch)
-USE_POLYGON_FILTER = True
-polygon = Polygon([
-    (2.3430, 48.8668),
-    (2.3448, 48.8667),
-    (2.3450, 48.8659),
-    (2.3430, 48.8659),
-])
-
-# Random seed for reproducibility
-RANDOM_SEED = 1234
-random.seed(RANDOM_SEED)
-np.random.seed(RANDOM_SEED)
-
-# ============================================================
+# -----------------------------
 # HELPER FUNCTIONS
-# ============================================================
+# -----------------------------
 
-def project_coord(lon, lat):
-    """Project lon/lat -> EPSG:2154 x,y."""
-    x, y = TRANSFORMER.transform(lon, lat)
-    return x, y
-
-def classify_road_type(road_type: str) -> str:
+def parse_geometry_centroid(geom_wkt: str):
     """
-    Group detailed OSM road types into coarse classes.
+    Parse LINESTRING WKT and return centroid (lon, lat).
+    Returns (None, None) if parsing fails.
+    """
+    if not isinstance(geom_wkt, str) or geom_wkt.strip() == "":
+        return None, None
+    try:
+        geom = wkt.loads(geom_wkt)
+        if isinstance(geom, LineString):
+            c = geom.centroid
+            return float(c.x), float(c.y)
+        else:
+            c = geom.centroid
+            return float(c.x), float(c.y)
+    except Exception:
+        return None, None
+
+
+def compute_cyclability_score(row):
+    """
+    Combine cyclability_left/right and bike facilities into a single score.
+    Assumes cyclability_* in [1..3] (1=bad,3=good) or NaN.
+    Facilities examples:
+        - 'DSC': dedicated/separated cycle lane (good)
+        - 'bicycle_no': explicitly no cycling (bad)
+        - empty / NaN: neutral
+    """
+    left = row.get("cyclability_left", np.nan)
+    right = row.get("cyclability_right", np.nan)
+
+    scores = []
+    if pd.notna(left):
+        scores.append(left)
+    if pd.notna(right):
+        scores.append(right)
+
+    if len(scores) == 0:
+        base = 1.0  # neutral if unknown
+    else:
+        # Normalize 1..3 to ~0.5..1.5 (so medium ~1)
+        base = (np.mean(scores) - 2.0) * 0.5 + 1.0
+
+    facility_left = str(row.get("facility_left", "") or "").lower()
+    facility_right = str(row.get("facility_right", "") or "").lower()
+
+    facility_factor = 1.0
+    for f in [facility_left, facility_right]:
+        if f == "dsc":          # dedicated separated cycleway
+            facility_factor *= 1.4
+        elif f == "bicycle_no":
+            facility_factor *= 0.4
+        elif f in ("bus_lane", "cycle_lane"):
+            facility_factor *= 1.2
+
+    return max(0.05, base * facility_factor)
+
+
+def road_weight(road_type: str, table: dict):
+    """
+    Convert road_type string to a base weight using a lookup table.
+    Unknown types get a small neutral weight.
     """
     if not isinstance(road_type, str):
-        return "local"
+        return 0.5
     rt = road_type.lower()
-    if rt in ["primary", "secondary", "tertiary", "trunk"]:
-        return "major"
-    if rt in ["residential", "living_street", "service"]:
-        return "local"
-    if rt in ["pedestrian", "footway", "steps", "path"]:
-        return "pedestrian"
-    return "local"
+    return table.get(rt, 0.6)
 
-# Facilities we consider "good" for cycling
-GOOD_FACILITIES = {"dsc", "cycleway", "bicycle_yes", "track", "lane"}
-BAD_FACILITIES  = {"bicycle_no", "no_bike"}
 
-def compute_bike_quality(row) -> float:
+def build_section_table(
+    sections_csv: str,
+    counters_csv: str,
+    le_marais_only: bool = True,
+    allowed_section_ids=None,
+    min_length_m: float = 10.0,
+):
     """
-    Score link quality for cycling using cyclability + facilities.
-    Higher = better.
+    Build a section table with:
+        - id
+        - arrondissement
+        - centroid lon/lat
+        - origin_weight
+        - dest_weight
     """
-    cl = row.get("cyclability_left", 3)
-    cr = row.get("cyclability_right", 3)
-    try:
-        base = (float(cl) + float(cr)) / 2.0
-    except Exception:
-        base = 3.0
+    # Load data
+    sections = pd.read_csv(sections_csv)
+    counters = pd.read_csv(counters_csv)
 
-    fac_l = str(row.get("facility_left", "") or "").lower()
-    fac_r = str(row.get("facility_right", "") or "").lower()
+    # Optionally filter to Le Marais
+    if le_marais_only:
+        sections = sections[sections["city_name"].isin(LE_MARAIS_ARR)].copy()
 
-    bonus = 0.0
-    if any(code in fac_l for code in GOOD_FACILITIES) or any(code in fac_r for code in GOOD_FACILITIES):
-        bonus += 1.0
-    if "bicycle_no" in fac_l or "bicycle_no" in fac_r:
-        bonus -= 1.0
+    # Optionally filter to shrunk network
+    if allowed_section_ids is not None:
+        sections = sections[sections["id"].isin(allowed_section_ids)].copy()
 
-    # keep strictly positive to avoid zero weights
-    return max(0.1, base + bonus)
+    # Filter out very short sections (artefacts)
+    sections = sections[sections["section_length"] >= min_length_m].copy()
 
-def random_point_along_linestring(ls):
-    """Pick a random point along a LineString (returns lon, lat)."""
-    if ls.length == 0:
-        # fallback: just use first coordinate
-        x, y = ls.coords[0]
-        return x, y
-    d = random.uniform(0, ls.length)
-    p = ls.interpolate(d)
-    return p.x, p.y
+    # Parse centroids
+    centroids = sections["geometry"].apply(parse_geometry_centroid)
+    sections["lon"] = centroids.apply(lambda p: p[0])
+    sections["lat"] = centroids.apply(lambda p: p[1])
+    sections = sections.dropna(subset=["lon", "lat"])
 
-def weighted_sample(df_sub, weight_col, exclude_id=None):
-    """
-    Sample one row from df_sub with probability proportional to weight_col.
-    Optionally exclude a specific id. Returns a Series or None.
-    """
-    if df_sub.empty:
-        return None
+    # Aggregate counter data per section_id (mean monthly freq)
+    cnt = (
+        counters.groupby("section_id", as_index=False)[
+            ["onward_frequency", "backward_frequency"]
+        ]
+        .mean()
+        .rename(
+            columns={
+                "onward_frequency": "mean_onward_freq",
+                "backward_frequency": "mean_backward_freq",
+            }
+        )
+    )
 
-    if exclude_id is not None and SEGMENT_ID_COL in df_sub.columns:
-        df_sub = df_sub[df_sub[SEGMENT_ID_COL] != exclude_id]
-        if df_sub.empty:
-            return None
+    # Join counters onto sections → assumes 'id' in map == 'section_id' in counters
+    sections = sections.merge(
+        cnt, how="left", left_on="id", right_on="section_id"
+    )
 
-    weights = df_sub[weight_col]
-    return df_sub.sample(1, weights=weights).iloc[0]
+    sections["mean_onward_freq"] = sections["mean_onward_freq"].fillna(0.0)
+    sections["mean_backward_freq"] = sections["mean_backward_freq"].fillna(0.0)
+    sections["total_freq"] = (
+        sections["mean_onward_freq"] + sections["mean_backward_freq"]
+    )
 
-# For pass-through trips: random point on polygon boundary
-poly_bounds = polygon.bounds  # (minx, miny, maxx, maxy)
-def random_point_on_boundary():
-    x0, y0, x1, y1 = poly_bounds
-    side = random.choice(["N", "S", "E", "W"])
-    if side == "N":
-        x = random.uniform(x0, x1); y = y1
-    elif side == "S":
-        x = random.uniform(x0, x1); y = y0
-    elif side == "E":
-        x = x1; y = random.uniform(y0, y1)
+    # Avoid everything being exactly zero if some sections have no counters at all
+    if (sections["total_freq"] > 0).any():
+        sections["total_freq"] = sections["total_freq"] + 0.01
     else:
-        x = x0; y = random.uniform(y0, y1)
-    return (x, y)
+        sections["total_freq"] = 1.0
 
-# ============================================================
-# 1. LOAD SEGMENTS (GEOMETRY + ATTRIBUTES)
-# ============================================================
-
-print("Loading segments from:", SEGMENTS_CSV)
-segments = pd.read_csv(SEGMENTS_CSV)
-
-if "geometry" not in segments.columns:
-    raise ValueError("Segments CSV must contain a 'geometry' column with WKT LINESTRING.")
-
-# Parse WKT geometry to shapely LineString
-segments["geom"] = segments["geometry"].apply(wkt.loads)
-
-# Filter by polygon if desired
-if USE_POLYGON_FILTER:
-    before = len(segments)
-    segments = segments[segments["geom"].apply(lambda g: g.intersects(polygon))]
-    print(f"Polygon filter: {before} -> {len(segments)} segments")
-
-# Road type class + bike quality
-segments["rt_class"]     = segments["road_type"].apply(classify_road_type)
-segments["bike_quality"] = segments.apply(compute_bike_quality, axis=1)
-
-# Ensure section length column exists
-if "section_length" not in segments.columns:
-    segments["section_length"] = 0.0
-
-# ============================================================
-# 2. LOAD COUNTERS (STATS)
-# ============================================================
-
-print("Loading stats from:", STATS_CSV)
-stats = pd.read_csv(STATS_CSV)
-
-if "month_date" in stats.columns:
-    stats["month_date"] = pd.to_datetime(stats["month_date"])
-
-# Aggregate over 2024: sum flows, distances; mean speed
-stats_agg = (
-    stats.groupby(STATS_ID_COL)
-    .agg({
-        "onward_frequency":         "sum",
-        "backward_frequency":       "sum",
-        "onward_distance":          "sum",
-        "backward_distance":        "sum",
-        "onward_average_speed":     "mean",
-        "backward_average_speed":   "mean",
-    })
-    .reset_index()
-)
-
-print("Aggregated stats rows:", len(stats_agg))
-
-# ============================================================
-# 3. MERGE SEGMENTS + STATS
-# ============================================================
-
-df = segments.merge(
-    stats_agg,
-    left_on=SEGMENT_ID_COL,
-    right_on=STATS_ID_COL,
-    how="inner"
-)
-
-print("Merged rows (segments + stats):", len(df))
-
-if df.empty:
-    raise RuntimeError(
-        "No matching IDs between segments and stats.\n"
-        f"SEGMENT_ID_COL = {SEGMENT_ID_COL}, STATS_ID_COL = {STATS_ID_COL}"
+    # Cyclability score
+    sections["cyclability_score"] = sections.apply(
+        compute_cyclability_score, axis=1
     )
 
-# Basic metrics
-df["total_flow"] = df["onward_frequency"].fillna(0) + df["backward_frequency"].fillna(0)
-df["total_flow"] = df["total_flow"].replace(0, 0.1)  # avoid zero weights
-df["length_m"]   = df["section_length"].fillna(0.0).replace(0, 10.0)
+    # Road-type weights
+    sections["origin_road_weight"] = sections["road_type"].apply(
+        lambda rt: road_weight(rt, ORIGIN_ROAD_WEIGHTS)
+    )
+    sections["dest_road_weight"] = sections["road_type"].apply(
+        lambda rt: road_weight(rt, DEST_ROAD_WEIGHTS)
+    )
 
-# ============================================================
-# 4. ROLE SCORES: ORIGIN / DESTINATION / THROUGH
-# ============================================================
+    # Final weights: demand * cyclability * road-type
+    sections["origin_weight"] = (
+        sections["total_freq"]
+        * sections["cyclability_score"]
+        * sections["origin_road_weight"]
+    )
+    sections["dest_weight"] = (
+        sections["total_freq"]
+        * sections["cyclability_score"]
+        * sections["dest_road_weight"]
+    )
 
-def origin_score(row):
-    # Residential/smaller streets, good quality, with some flow
-    class_factor = {
-        "local":      1.0,
-        "pedestrian": 0.7,
-        "major":      0.4,
-    }.get(row["rt_class"], 0.6)
-    return class_factor * row["bike_quality"] * np.log1p(row["total_flow"])
+    # Normalise to probabilities (avoid division by zero)
+    def normalise(col):
+        s = col.sum()
+        if s <= 0:
+            return np.ones(len(col)) / len(col)
+        return col / s
 
-def destination_score(row):
-    # Pedestrian + local streets: shops, plazas, etc.
-    class_factor = {
-        "pedestrian": 1.2,
-        "local":      1.0,
-        "major":      0.5,
-    }.get(row["rt_class"], 0.7)
-    return class_factor * row["bike_quality"] * np.log1p(row["total_flow"])
+    sections["origin_prob"] = normalise(sections["origin_weight"])
+    sections["dest_prob"] = normalise(sections["dest_weight"])
 
-def through_score(row):
-    # Major, long, high-flow links = good pass-through routes
-    class_factor = {
-        "major":      1.3,
-        "local":      0.7,
-        "pedestrian": 0.2,
-    }.get(row["rt_class"], 0.5)
-    return class_factor * row["bike_quality"] * np.log1p(row["total_flow"]) * np.log1p(row["length_m"])
+    return sections
 
-df["origin_score"]      = df.apply(origin_score, axis=1)
-df["destination_score"] = df.apply(destination_score, axis=1)
-df["through_score"]     = df.apply(through_score, axis=1)
 
-# keep only links with some role
-df = df[
-    (df["origin_score"] > 0) |
-    (df["destination_score"] > 0) |
-    (df["through_score"] > 0)
-].copy()
-
-df_origins      = df[df["origin_score"]      > 0].copy()
-df_destinations = df[df["destination_score"] > 0].copy()
-df_through      = df[df["through_score"]     > 0].copy()
-
-print(f"Role sets: origin={len(df_origins)}, destination={len(df_destinations)}, through={len(df_through)}")
-
-# ============================================================
-# 5. BUILD MATSim POPULATION XML
-# ============================================================
-
-population = etree.Element("population")
-
-def add_person(person_id, start_lonlat, end_lonlat, depart_time_sec):
+def generate_od_pairs(
+    sections: pd.DataFrame,
+    n_agents: int,
+    min_separation_m: float = 80.0,
+    seed: int = 42,
+):
     """
-    Create one MATSim person with:
-      home (start) -> leg (bike) -> visit (end)
+    Generate origin/destination pairs based on precomputed section probabilities.
+
+    Returns a DataFrame with columns:
+        - person_id
+        - origin_section_id, origin_lon, origin_lat
+        - dest_section_id, dest_lon, dest_lat
+        - origin_arrondissement, dest_arrondissement
     """
-    sx, sy = project_coord(*start_lonlat)
-    ex, ey = project_coord(*end_lonlat)
+    rng = np.random.default_rng(seed)
 
-    p_el   = etree.SubElement(population, "person", id=str(person_id))
-    plan   = etree.SubElement(p_el, "plan", selected="yes")
+    ids = sections["id"].values
+    origin_probs = sections["origin_prob"].values
+    dest_probs = sections["dest_prob"].values
 
-    etree.SubElement(
-        plan,
-        "activity",
-        type="home",
-        x=str(sx),
-        y=str(sy),
-        end_time=str(int(depart_time_sec)),
+    lons = sections["lon"].values
+    lats = sections["lat"].values
+    arrs = sections["city_name"].values
+
+    # Simple approximate distance (no projection; OK for small area in Paris)
+    def approx_dist_m(idx_o, idx_d):
+        # rough conversion: 1 degree lat ≈ 111 km, 1 deg lon ≈ 75 km near Paris
+        dx = (lons[idx_o] - lons[idx_d]) * 75000.0
+        dy = (lats[idx_o] - lats[idx_d]) * 111000.0
+        return np.sqrt(dx * dx + dy * dy)
+
+    origin_idx = rng.choice(len(sections), size=n_agents, p=origin_probs)
+    dest_idx = rng.choice(len(sections), size=n_agents, p=dest_probs)
+
+    # Enforce minimal separation and avoid O == D when possible
+    for i in range(n_agents):
+        for _ in range(10):
+            if origin_idx[i] == dest_idx[i] or approx_dist_m(
+                origin_idx[i], dest_idx[i]
+            ) < min_separation_m:
+                dest_idx[i] = rng.choice(len(sections), p=dest_probs)
+            else:
+                break
+
+    data = {
+        "person_id": np.arange(1, n_agents + 1, dtype=int),
+        "origin_section_id": ids[origin_idx],
+        "origin_lon": lons[origin_idx],
+        "origin_lat": lats[origin_idx],
+        "origin_arrondissement": arrs[origin_idx],
+        "dest_section_id": ids[dest_idx],
+        "dest_lon": lons[dest_idx],
+        "dest_lat": lats[dest_idx],
+        "dest_arrondissement": arrs[dest_idx],
+    }
+
+    return pd.DataFrame(data)
+
+
+# -----------------------------
+# XML WRITER FOR MATSim PLANS
+# -----------------------------
+
+def seconds_to_hhmmss(sec: int) -> str:
+    sec = int(sec) % (24 * 3600)
+    h = sec // 3600
+    m = (sec % 3600) // 60
+    s = sec % 60
+    return f"{h:02d}:{m:02d}:{s:02d}"
+
+
+def write_population_xml(
+    agents_df: pd.DataFrame,
+    xml_path: str,
+    mode: str = "bike",
+    home_type: str = "home",
+    dest_type: str = "visit",      # matches your config scoring
+    base_depart_time_sec: int = 8 * 3600,  # 08:00
+    depart_time_jitter_sec: int = 3600,    # ±1h
+    dest_duration_sec: int = 3600,         # 1h "visit"
+    seed: int = 42,
+):
+    """
+    Write MATSim population XML directly from the agents DataFrame.
+    Creates a simple home–leg–visit–leg–home day.
+    Coordinates are in WGS84 (lon/lat) to match config global.coordinateSystem=WGS84.
+    """
+    rng = np.random.default_rng(seed)
+
+    with open(xml_path, "w", encoding="utf-8") as f:
+        # Header + DOCTYPE + root
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+        f.write('<!DOCTYPE population SYSTEM "http://www.matsim.org/files/dtd/population_v6.dtd">\n')
+        f.write("<population>\n")
+
+        for _, row in agents_df.iterrows():
+            pid = str(row["person_id"])
+
+            # Departure time with jitter
+            jitter = int(rng.integers(-depart_time_jitter_sec, depart_time_jitter_sec + 1))
+            depart_time = base_depart_time_sec + jitter
+            end_home1_time = seconds_to_hhmmss(depart_time)
+
+            # Approx schedule:
+            # home1 (end at depart_time) -> leg -> visit (stay dest_duration) -> leg -> home2
+            arrive_visit_time = depart_time + 15 * 60          # assume 15min travel (rough)
+            end_visit_time = arrive_visit_time + dest_duration_sec
+            end_visit_time_str = seconds_to_hhmmss(end_visit_time)
+            arrive_home2_time = end_visit_time + 15 * 60
+            arrive_home2_time_str = seconds_to_hhmmss(arrive_home2_time)
+
+            ox = row["origin_lon"]
+            oy = row["origin_lat"]
+            dx = row["dest_lon"]
+            dy = row["dest_lat"]
+
+            # All coordinates are WGS84; your config uses WGS84 as coordinateSystem
+            f.write(f'  <person id="{pid}">\n')
+            f.write('    <plan selected="yes">\n')
+
+            # home (origin)
+            f.write(
+                f'      <activity type="{home_type}" x="{ox}" y="{oy}" end_time="{end_home1_time}"/>\n'
+            )
+            f.write(f'      <leg mode="{mode}"/>\n')
+
+            # visit (destination)
+            f.write(
+                f'      <activity type="{dest_type}" x="{dx}" y="{dy}" end_time="{end_visit_time_str}"/>\n'
+            )
+            f.write(f'      <leg mode="{mode}"/>\n')
+
+            # home again (back to origin, stays there)
+            f.write(
+                f'      <activity type="{home_type}" x="{ox}" y="{oy}" start_time="{arrive_home2_time_str}"/>\n'
+            )
+
+            f.write('    </plan>\n')
+            f.write('  </person>\n')
+
+        f.write("</population>\n")
+
+    print(f"✅ MATSim population written to: {xml_path}")
+
+
+# -----------------------------
+# EXAMPLE USAGE (MAIN)
+# -----------------------------
+if __name__ == "__main__":
+    # Paths to your CSVs
+    SECTIONS_CSV = "../SectionGraphParis.csv"
+    COUNTERS_CSV = "../SectionStatsParis2024Monthly.csv"
+
+    # OPTIONAL: restrict to shrunk network via mapping if needed
+    # mapping_df = pd.read_csv("network_section_mapping.csv")
+    # allowed_section_ids = set(mapping_df["section_id"].unique())
+    allowed_section_ids = None
+
+    print("Building section table...")
+    sections_table = build_section_table(
+        sections_csv=SECTIONS_CSV,
+        counters_csv=COUNTERS_CSV,
+        le_marais_only=True,     # Focus on 1er–4e
+        allowed_section_ids=allowed_section_ids,
+        min_length_m=15.0,
     )
 
-    etree.SubElement(plan, "leg", mode="bike")
-
-    etree.SubElement(
-        plan,
-        "activity",
-        type="visit",
-        x=str(ex),
-        y=str(ey),
+    print("Generating OD pairs...")
+    agents_df = generate_od_pairs(
+        sections=sections_table,
+        n_agents=5000,           # number of MATSim agents
+        min_separation_m=120.0,
+        seed=123,
     )
 
-# Trip generation
-pid = 1
-created_trips = 0
+    # Optional: save CSV for inspection
+    agents_df.to_csv("generated_agents_locations.csv", index=False)
+    print("Saved generated_agents_locations.csv")
 
-for _, row in df.iterrows():
-    # target number of trips associated with this section (based on counts)
-    base_flow = row["total_flow"] * DEMAND_SCALE
-    n_trips   = int(round(base_flow))
-    if n_trips <= 0:
-        continue
-
-    geom = row["geom"]
-    if geom is None or geom.length <= 0:
-        continue
-
-    for _ in range(n_trips):
-        depart = random.uniform(DEP_START, DEP_END)
-        r = random.random()
-
-        # Mix of behaviours:
-        # 30% pass-through, 50% origin→destination, 20% short local
-        if r < 0.30 and not df_through.empty:
-            # PASS-THROUGH: enter + exit polygon
-            origin = random_point_on_boundary()
-            dest   = random_point_on_boundary()
-            add_person(pid, origin, dest, depart)
-
-        elif r < 0.80:
-            # ORIGIN → DESTINATION (network-based)
-            # Choose origin section
-            if not df_origins.empty:
-                o_row = weighted_sample(df_origins, "origin_score")
-                if o_row is None:
-                    o_row = row
-            else:
-                o_row = row
-            ox, oy = random_point_along_linestring(o_row["geom"])
-
-            # Choose destination section (different id if possible)
-            if not df_destinations.empty:
-                d_row = weighted_sample(df_destinations, "destination_score", exclude_id=o_row[SEGMENT_ID_COL])
-                if d_row is None:
-                    d_row = row
-            else:
-                d_row = row
-            dx, dy = random_point_along_linestring(d_row["geom"])
-
-            add_person(pid, (ox, oy), (dx, dy), depart)
-
-        else:
-            # LOCAL TRIP: short movement inside / near this section
-            # origin either on this link or similar-class neighbour
-            if random.random() < 0.7:
-                ox, oy = random_point_along_linestring(geom)
-            else:
-                same_class = df[df["rt_class"] == row["rt_class"]]
-                candidate = weighted_sample(same_class, "origin_score", exclude_id=row[SEGMENT_ID_COL])
-                if candidate is None:
-                    candidate = row
-                ox, oy = random_point_along_linestring(candidate["geom"])
-
-            # destination: same link or similar-type link
-            if random.random() < 0.5:
-                dx, dy = random_point_along_linestring(geom)
-            else:
-                same_class = df[df["rt_class"] == row["rt_class"]]
-                candidate = weighted_sample(same_class, "destination_score", exclude_id=row[SEGMENT_ID_COL])
-                if candidate is None:
-                    candidate = row
-                dx, dy = random_point_along_linestring(candidate["geom"])
-
-            add_person(pid, (ox, oy), (dx, dy), depart)
-
-        pid += 1
-        created_trips += 1
-
-print(f"Created cyclists (agents): {created_trips}")
-
-# ============================================================
-# 6. WRITE MATSim POPULATION (DTD v6)
-# ============================================================
-
-xml_body = etree.tostring(
-    population,
-    pretty_print=True,
-    encoding="unicode",
-)
-
-header = (
-    b'<?xml version="1.0" encoding="UTF-8"?>\n'
-    b'<!DOCTYPE population SYSTEM "http://www.matsim.org/files/dtd/population_v6.dtd">\n'
-)
-
-with open(OUTPUT_POP, "w", encoding="utf-8") as f:
-    f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
-    f.write('<!DOCTYPE population SYSTEM "http://www.matsim.org/files/dtd/population_v6.dtd">\n')
-    f.write(xml_body)     # xml_body is now a str
-
-print("Written MATSim population to:", OUTPUT_POP)
+    # Write MATSim population XML (config points to population_cyclists.xml)
+    XML_PATH = "population_cyclists.xml"
+    write_population_xml(
+        agents_df=agents_df,
+        xml_path=XML_PATH,
+        mode="bike",
+        home_type="home",
+        dest_type="visit",       # matches <activityType value="visit" /> in your config
+        base_depart_time_sec=8 * 3600,
+        depart_time_jitter_sec=3600,
+        dest_duration_sec=3600,
+        seed=42,
+    )

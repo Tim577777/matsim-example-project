@@ -1,33 +1,26 @@
-2025-12-05T16:06:26,908  WARN RandomizingTimeDistanceTravelDisutilityFactory:113 There will be no routing randomness. The randomization of the travel disutility requires the monetary distance rate to be different than zero. Continuing anyway.
-2025-12-05T16:06:26,908  WARN RandomizingTimeDistanceTravelDisutilityFactory:118 There will be no routing randomness. The randomization of the travel disutility requires the travel time cost rate to be different than zero. Continuing anyway.
-2025-12-05T16:06:26,928  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:26,930  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:27,111  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:27,112  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:27,689  WARN CharyparNagelActivityScoring:271 The first and the last activity do not have the same type. 
-2025-12-05T16:06:27,689  WARN CharyparNagelActivityScoring:272 Will score the first activity from midnight to its end, and the last activity from its start to midnight.
-2025-12-05T16:06:27,689  WARN CharyparNagelActivityScoring:273 Because of the nonlinear function, this is not the same as scoring from start to end.
-2025-12-05T16:06:27,690  WARN CharyparNagelActivityScoring:274 first activity: act [type=home][coord=[x=651908.4668291786 | y=6863121.799242634]][linkId=link_2625][startTime=undefined][endTime=09:53:57][duration=undefined][facilityId=null]
-2025-12-05T16:06:27,690  WARN CharyparNagelActivityScoring:275 last activity: act [type=visit][coord=[x=651845.8900426271 | y=6863137.8473762255]][linkId=link_2625][startTime=09:53:57][endTime=undefined][duration=undefined][facilityId=null]
-2025-12-05T16:06:27,690  WARN CharyparNagelActivityScoring:276 This may also happen when plans are not completed when the simulation ends.
-2025-12-05T16:06:27,690  WARN CharyparNagelActivityScoring:278 Additional warnings of this type are suppressed.
-2025-12-05T16:06:29,750  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:29,750  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:29,849  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:29,850  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:31,153  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:31,153  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:31,184  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:31,185  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,025  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,025  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,048  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,049  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,853  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,853  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,879  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:32,880  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:33,646  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:33,646  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:33,667  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
-2025-12-05T16:06:33,668  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:11:59,640  WARN RandomizingTimeDistanceTravelDisutilityFactory:113 There will be no routing randomness. The randomization of the travel disutility requires the monetary distance rate to be different than zero. Continuing anyway.
+2025-12-07T08:11:59,641  WARN RandomizingTimeDistanceTravelDisutilityFactory:118 There will be no routing randomness. The randomization of the travel disutility requires the travel time cost rate to be different than zero. Continuing anyway.
+2025-12-07T08:11:59,649  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:11:59,651  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:11:59,938  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:11:59,939  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:02,876  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:02,877  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:03,092  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:03,092  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:05,137  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:05,137  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:05,198  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:05,198  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:06,384  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:06,384  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:06,437  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:06,437  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:07,573  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:07,573  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:07,627  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:07,628  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:08,798  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:08,798  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:08,846  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.
+2025-12-07T08:12:08,846  WARN NetworkRoutingProvider:137 [mode: bike; routingMode: bike] Using deprecated routing module without access/egress. Consider using AccessEgressNetworkRouter instead.

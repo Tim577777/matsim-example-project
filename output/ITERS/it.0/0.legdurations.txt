@@ -1,4 +1,5 @@
 pattern	0+	5+	10+	15+	20+	25+	30+	35+	40+	45+	50+	55+	60+
-home---visit	3329	0	0	0	0	0	0	0	0	0	0	0	0
+home---visit	2130	2546	324	0	0	0	0	0	0	0	0	0	0
+visit---home	2119	2506	371	4	0	0	0	0	0	0	0	0	0
 
-average leg duration: 0.0 seconds = 00:00:00
+average leg duration: 313.4408 seconds = 00:05:13

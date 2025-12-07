@@ -1,337 +1,352 @@
 #!/usr/bin/env python3
 """
-Visualize MATSim bike simulation results on a map with:
-- Cyclability / infrastructure quality layer
-- Simulated traffic heatmap layer
+map_matsim.py
+
+Visualize MATSim simulation results on a map.
+
+Assumptions:
+- network.xml is in EPSG:2154 (Lambert-93), consistent with generate_map.py
+- population_cyclists.xml + config use coordinateSystem="EPSG:2154"
+- MATSim produced output/output_links.csv.gz with link volumes (bike)
+
+This script:
+- loads SectionGraphParis.csv as a grey background (WGS84)
+- loads network.xml (EPSG:2154) and output_links.csv.gz
+- reconstructs each link geometry from its from/to nodes
+- reprojects link endpoints back to WGS84
+- draws links with green lines whose thickness reflects traffic volume
 """
 
 import pandas as pd
 import folium
-import gzip
+import xml.etree.ElementTree as ET
+from pyproj import Transformer
 
-def parse_linestring(linestring_str):
-    """Parse LINESTRING from CSV to [lat, lon] coordinates for Folium."""
+# -----------------------------
+# CONFIG
+# -----------------------------
+
+SECTION_GRAPH_FILE = "SectionGraphParis.csv"
+NETWORK_FILE = "./scenarios/paris_small/network.xml"
+LINKS_STATS_FILE = "output/output_links.csv.gz"
+OUTPUT_HTML = "simulation_map.html"
+
+# Background: Le Marais only
+LE_MARAIS_ARR = [
+    "1er Arrondissement",
+    "2e Arrondissement",
+    "3e Arrondissement",
+    "4e Arrondissement",
+]
+
+# CRS
+CRS_NET = "EPSG:2154"   # network + population
+CRS_MAP = "EPSG:4326"   # WGS84 for Folium
+
+# 2154 → 4326
+TRANSFORMER_TO_WGS84 = Transformer.from_crs(CRS_NET, CRS_MAP, always_xy=True)
+
+
+# -----------------------------
+# HELPERS
+# -----------------------------
+
+def parse_linestring_wkt(linestring_str):
+    """
+    Parse WKT LINESTRING like 'LINESTRING (2.34 48.86, 2.35 48.87, ...)'
+    and return a list of [lat, lon] pairs for Folium (WGS84).
+
+    Used only for the background (SectionGraphParis), which is in WGS84.
+    """
     try:
-        coords_str = (
+        if not isinstance(linestring_str, str):
+            return []
+        s = (
             linestring_str
-            .replace('LINESTRING (', '')
-            .replace('LINESTRING(', '')
-            .replace(')', '')
+            .replace("LINESTRING (", "")
+            .replace("LINESTRING(", "")
+            .replace(")", "")
             .strip()
         )
         coords = []
-        for coord_pair in coords_str.split(','):
-            coord_pair = coord_pair.strip()
-            if coord_pair:
-                parts = coord_pair.split()
-                if len(parts) >= 2:
-                    lon = float(parts[0])
-                    lat = float(parts[1])
-                    coords.append([lat, lon])  # Folium expects [lat, lon]
+        for pair in s.split(","):
+            pair = pair.strip()
+            if not pair:
+                continue
+            parts = pair.split()
+            if len(parts) < 2:
+                continue
+            lon = float(parts[0])
+            lat = float(parts[1])
+            coords.append([lat, lon])  # Folium expects [lat, lon]
         return coords
-    except Exception as e:
-        print(f"Error parsing geometry: {e}")
+    except Exception:
         return []
 
-def load_matsim_traffic(links_file, mapping_file):
+
+def load_background_sections(geom_file, arrondissements):
     """
-    Load MATSim link statistics and map them to section IDs.
-
-    links_file: output_links.csv.gz from MATSim
-    mapping_file: CSV with columns [link_id, section_id]
+    Load SectionGraphParis.csv and filter to selected arrondissements
+    (Le Marais) – WGS84 geometries for a grey background.
     """
-    print(f"Loading link-to-section mapping from {mapping_file}...")
-    mapping_df = pd.read_csv(mapping_file)
-    link_to_section = dict(zip(mapping_df['link_id'], mapping_df['section_id']))
+    print(f"Loading geometry data from {geom_file}...")
+    df = pd.read_csv(geom_file)
+    print(f"Loaded {len(df)} geometry sections total")
 
-    print(f"Processing MATSim link statistics from {links_file}...")
-    link_counts = {}
+    df = df[df["city_name"].isin(arrondissements)].copy()
+    print(f"Filtered to {len(df)} sections in {arrondissements}")
 
-    try:
-        # Most MATSim link stats use ';' as separator
-        df_links = pd.read_csv(links_file, compression='gzip', sep=';', on_bad_lines='skip')
+    return df
 
-        # Prefer explicit bike column if present
-        if 'vol_bike' in df_links.columns:
-            for _, row in df_links.iterrows():
-                link_id = str(row.get('link', ''))
-                volume = row.get('vol_bike', 0)
-                if link_id and pd.notna(volume) and volume > 0:
-                    link_counts[link_id] = int(volume)
-        elif 'vol' in df_links.columns:
-            for _, row in df_links.iterrows():
-                link_id = str(row.get('link', ''))
-                volume = row.get('vol', 0)
-                if link_id and pd.notna(volume) and volume > 0:
-                    link_counts[link_id] = int(volume)
 
-        print(f"Found {len(link_counts)} links with traffic")
+def load_network(network_file):
+    """
+    Parse MATSim network.xml (EPSG:2154).
 
-    except Exception as e:
-        print(f"Error loading link statistics: {e}")
-        print("Trying alternative parsing...")
-        try:
-            with gzip.open(links_file, 'rt', encoding='utf-8') as f:
-                header = f.readline().strip()
-                if 'vol_bike' in header:
-                    for line in f:
-                        parts = line.strip().split(';')
-                        if len(parts) >= 9:
-                            link_id = parts[0]
-                            try:
-                                vol_bike = int(float(parts[8])) if parts[8] else 0
-                                if vol_bike > 0:
-                                    link_counts[link_id] = vol_bike
-                            except (ValueError, IndexError):
-                                continue
-            print(f"Found {len(link_counts)} links with traffic (alternative parsing)")
-        except Exception as e2:
-            print(f"Alternative parsing also failed: {e2}")
-            print("Using empty traffic data")
+    Returns:
+      nodes: dict[node_id] = (x, y)  in EPSG:2154
+      links: dict[link_id] = {
+          "from": from_node_id,
+          "to": to_node_id,
+          "length": length (float)
+      }
+    """
+    print(f"Loading MATSim network from {network_file}...")
+    tree = ET.parse(network_file)
+    root = tree.getroot()
 
-    # Aggregate link traffic into section traffic
-    section_counts = {}
-    mapped_links = 0
+    nodes = {}
+    links = {}
 
-    for link_id, count in link_counts.items():
-        if link_id in link_to_section:
-            section_id = link_to_section[link_id]
-            section_counts[section_id] = section_counts.get(section_id, 0) + count
-            mapped_links += 1
+    # The XML usually has <nodes> and <links> children
+    for child in root:
+        if child.tag == "nodes":
+            for n in child.findall("node"):
+                nid = n.get("id")
+                x = float(n.get("x"))
+                y = float(n.get("y"))
+                nodes[nid] = (x, y)
+        elif child.tag == "links":
+            for l in child.findall("link"):
+                lid = l.get("id")
+                from_id = l.get("from")
+                to_id = l.get("to")
+                length = float(l.get("length", "1.0"))
+                links[lid] = {
+                    "from": from_id,
+                    "to": to_id,
+                    "length": length,
+                }
 
-    print(f"Mapped {mapped_links}/{len(link_counts)} links to {len(section_counts)} sections")
-    return section_counts
+    print(f"Loaded {len(nodes)} nodes and {len(links)} links from network")
+    return nodes, links
+
+
+def load_matsim_links_stats(links_file):
+    """
+    Load MATSim link statistics from output_links.csv.gz.
+
+    Expects a semicolon-separated CSV with at least a link column:
+      - 'link' or 'linkId'
+    and some volume column:
+      - 'vol_bike', 'vol', or 'volume_xxx'
+
+    Returns a DataFrame with columns:
+      - link_id
+      - volume
+    """
+    print(f"Loading MATSim link statistics from {links_file}...")
+    df = pd.read_csv(links_file, compression="gzip", sep=";", on_bad_lines="skip")
+
+    # Identify link id column
+    link_col = None
+    for cand in ["link", "linkId", "link_id"]:
+        if cand in df.columns:
+            link_col = cand
+            break
+    if link_col is None:
+        raise ValueError("No link id column ('link', 'linkId') found in link stats file.")
+
+    # Identify volume column
+    vol_col = None
+    # Prefer bike volumes if present
+    for cand in ["vol_bike", "volume_bike", "bikeVolume"]:
+        if cand in df.columns:
+            vol_col = cand
+            break
+    if vol_col is None:
+        # Fall back to a generic 'vol' or anything starting with 'volume'
+        for cand in ["vol", "volume", "totalVolume"]:
+            if cand in df.columns:
+                vol_col = cand
+                break
+    if vol_col is None:
+        # Last resort: first numeric column after the link id
+        numeric_cols = df.select_dtypes(include="number").columns.tolist()
+        if numeric_cols:
+            vol_col = numeric_cols[0]
+        else:
+            raise ValueError("No volume column found in link stats file.")
+
+    print(f"Using link column '{link_col}' and volume column '{vol_col}'")
+
+    out = df[[link_col, vol_col]].copy()
+    out = out.rename(columns={link_col: "link_id", vol_col: "volume"})
+    out["volume"] = pd.to_numeric(out["volume"], errors="coerce").fillna(0)
+    out = out[out["volume"] > 0]  # keep only links with positive volume
+
+    print(f"Loaded {len(out)} links with traffic > 0")
+    return out
+
+
+# -----------------------------
+# MAP CREATION
+# -----------------------------
 
 def create_matsim_map(
-    geom_file='SectionGraphParis.csv',
-    links_file='output/output_links.csv.gz',
-    mapping_file='network_section_mapping.csv',
-    output_html='simulation_map.html',
-    max_sections=None,
-    arrondissements=None
+    geom_file=SECTION_GRAPH_FILE,
+    network_file=NETWORK_FILE,
+    links_file=LINKS_STATS_FILE,
+    output_html=OUTPUT_HTML,
+    arrondissements=LE_MARAIS_ARR,
 ):
     """
-    Create interactive map with:
-      - Layer 1: cyclability / infrastructure quality
-      - Layer 2: simulated traffic heatmap
+    Create interactive map of MATSim simulation results.
     """
 
-    print(f"Loading geometry data from {geom_file}...")
-    df_geom = pd.read_csv(geom_file)
-    print(f"Loaded {len(df_geom)} geometry sections")
+    # 1) Background: SectionGraphParis (Le Marais, WGS84)
+    df_geom = load_background_sections(geom_file, arrondissements)
 
-    # Load simulated traffic
-    section_traffic = load_matsim_traffic(links_file, mapping_file)
+    # 2) MATSim network (EPSG:2154) and link stats
+    nodes, links = load_network(network_file)
+    df_links_stats = load_matsim_links_stats(links_file)
 
-    # Attach traffic to geometry rows
-    df_geom['simulated_traffic'] = df_geom['id'].map(section_traffic).fillna(0)
-
-    # Optional filter by arrondissements
-    if arrondissements:
-        original_count = len(df_geom)
-        df_geom = df_geom[df_geom['city_name'].isin(arrondissements)]
-        print(f"Filtered to {len(df_geom)} sections in {arrondissements} (from {original_count})")
-
-    # Optional limit
-    if max_sections and len(df_geom) > max_sections:
-        df_geom = df_geom.head(max_sections)
-        print(f"Limited to first {max_sections} sections")
-
-    print(f"Final map will show {len(df_geom)} sections")
-
-    # Base map
+    # 3) Create Folium map centered on Paris
     m = folium.Map(
-        location=[48.8566, 2.3522],  # Paris
+        location=[48.8566, 2.3522],  # Center of Paris
         zoom_start=13,
-        tiles='OpenStreetMap'
+        tiles="OpenStreetMap",
     )
 
-    # === Layer 1: Cyclability / Infrastructure quality ===
-    fg_quality = folium.FeatureGroup(
-        name="Cyclability / Infrastructure quality",
-        show=True
-    )
+    # ---- Background layer: streets ----
+    print("Adding background street segments (grey)...")
+    bg_count = 0
+    for _, row in df_geom.iterrows():
+        coords = parse_linestring_wkt(row.get("geometry", ""))
+        if not coords:
+            continue
 
-    # Assume cyclability scale: 1=very bad, 5=very good
-    def get_quality_color(cyclability):
-        try:
-            c = float(cyclability)
-        except Exception:
-            c = 3.0
-        if c <= 1.5:
-            return 'red'         # very poor
-        elif c <= 2.5:
-            return 'orange'      # poor
-        elif c <= 3.5:
-            return 'yellow'      # medium
-        elif c <= 4.5:
-            return 'lightgreen'  # good
-        else:
-            return 'green'       # very good
+        folium.PolyLine(
+            coords,
+            color="#cccccc",  # light grey
+            weight=1,
+            opacity=0.4,
+        ).add_to(m)
+        bg_count += 1
 
-    # === Layer 2: Simulated traffic heatmap ===
-    fg_traffic = folium.FeatureGroup(
-        name="Simulated bike traffic (heatmap)",
-        show=True
-    )
+    print(f"Added {bg_count} background segments")
 
-    def get_traffic_color(traffic):
-        """
-        Simple traffic heatmap:
-          0       -> lightgray
-          1–10    -> lightblue
-          10–50   -> blue
-          50–100  -> orange
-          >100    -> red
-        """
-        t = float(traffic)
-        if t <= 0:
-            return 'lightgray'
-        elif t <= 10:
-            return 'lightblue'
-        elif t <= 50:
-            return 'blue'
-        elif t <= 100:
-            return 'orange'
-        else:
-            return 'red'
+    # ---- Traffic layer: MATSim links ----
+    print("Adding MATSim traffic links (green)...")
 
-    def get_traffic_weight(traffic):
-        t = float(traffic)
-        if t <= 0:
+    def get_weight(volume):
+        if volume < 5:
             return 1
-        elif t < 5:
-            return 2
-        elif t < 20:
-            return 4
-        elif t < 50:
-            return 6
-        elif t < 100:
-            return 8
+        elif volume < 20:
+            return 3
+        elif volume < 50:
+            return 5
+        elif volume < 100:
+            return 7
         else:
             return 10
 
-    added_quality = 0
-    added_traffic = 0
+    traffic_count = 0
+    total_trips = 0
 
-    for _, row in df_geom.iterrows():
-        try:
-            coords = parse_linestring(row['geometry'])
-            if not coords:
-                continue
+    for _, row in df_links_stats.iterrows():
+        link_id = str(row["link_id"])
+        vol = float(row["volume"])
 
-            # Cyclability: use left/right if available, else default 3
-            c_left = row.get('cyclability_left', None)
-            c_right = row.get('cyclability_right', None)
-            vals = [v for v in [c_left, c_right] if pd.notna(v)]
-            cyclability = sum(vals) / len(vals) if vals else 3.0
-
-            traffic = row.get('simulated_traffic', 0.0)
-
-            # Shared popup info
-            traffic_info = (
-                f"Simulated traffic: {int(traffic)} trips"
-                if traffic > 0
-                else "No simulated traffic"
-            )
-            popup_html = f"""
-            <b>{row.get('way_name', 'Unknown Street')}</b><br>
-            Arrondissement: {row.get('city_name', 'Unknown')}<br>
-            Length: {row.get('section_length', 0):.0f} m<br>
-            Section ID: {row.get('id', 'unknown')}<br>
-            Cyclability (L/R): {c_left} / {c_right}<br>
-            <b>🚴 {traffic_info}</b>
-            """
-
-            # --- Layer 1: draw quality line (thin, colored by cyclability) ---
-            folium.PolyLine(
-                coords,
-                color=get_quality_color(cyclability),
-                weight=3,
-                opacity=0.7,
-                popup=folium.Popup(popup_html, max_width=300),
-            ).add_to(fg_quality)
-            added_quality += 1
-
-            # --- Layer 2: draw traffic line (thicker, colored by traffic) ---
-            folium.PolyLine(
-                coords,
-                color=get_traffic_color(traffic),
-                weight=get_traffic_weight(traffic),
-                opacity=0.8,
-                popup=folium.Popup(popup_html, max_width=300),
-            ).add_to(fg_traffic)
-            added_traffic += 1
-
-        except Exception:
-            # Skip silently if anything weird in this row
+        if link_id not in links:
+            # stats for links outside our Le Marais network subset
             continue
 
-    print(f"Added {added_quality} segments to quality layer")
-    print(f"Added {added_traffic} segments to traffic layer")
+        link_info = links[link_id]
+        from_id = link_info["from"]
+        to_id = link_info["to"]
 
-    # Add layers to the map
-    fg_quality.add_to(m)
-    fg_traffic.add_to(m)
-    folium.LayerControl(collapsed=False).add_to(m)
+        if from_id not in nodes or to_id not in nodes:
+            continue
 
-    # Legend for both layers
-    total_trips = int(sum(section_traffic.values())) if section_traffic else 0
+        x1, y1 = nodes[from_id]  # EPSG:2154
+        x2, y2 = nodes[to_id]    # EPSG:2154
 
+        # Project back to WGS84 for Folium
+        lon1, lat1 = TRANSFORMER_TO_WGS84.transform(x1, y1)
+        lon2, lat2 = TRANSFORMER_TO_WGS84.transform(x2, y2)
+
+        coords = [[lat1, lon1], [lat2, lon2]]
+        weight = get_weight(vol)
+
+        popup_text = f"""
+        <b>Link ID:</b> {link_id}<br>
+        <b>🚴 Simulated traffic:</b> {int(vol)} trips<br>
+        Length: {link_info.get('length', 0):.0f} m
+        """
+
+        folium.PolyLine(
+            coords,
+            color="green",
+            weight=weight,
+            opacity=0.9,
+            popup=folium.Popup(popup_text, max_width=250),
+        ).add_to(m)
+
+        traffic_count += 1
+        total_trips += vol
+
+    print(f"Added {traffic_count} traffic links to map")
+
+    # ---- Legend ----
     legend_html = f'''
     <div style="position: fixed;
-                bottom: 50px; left: 50px; width: 340px;
+                bottom: 50px; left: 50px; width: 340px; height: 170px;
                 background-color: white; border:2px solid grey; z-index:9999;
-                font-size:13px; padding: 10px">
-      <p><b>MATSim Bike Simulation – Les Halles / Paris</b></p>
-
-      <p><b>Layer: Cyclability (quality)</b><br>
-      <span style="color:red;">■</span> very poor &nbsp;
-      <span style="color:orange;">■</span> poor &nbsp;
-      <span style="color:yellow;">■</span> medium &nbsp;
-      <span style="color:lightgreen;">■</span> good &nbsp;
-      <span style="color:green;">■</span> very good
-      </p>
-
-      <p><b>Layer: Simulated traffic (heatmap)</b><br>
-      <span style="color:lightgray;">■</span> 0 trips &nbsp;
-      <span style="color:lightblue;">■</span> 1–10 &nbsp;
-      <span style="color:blue;">■</span> 10–50 &nbsp;
-      <span style="color:orange;">■</span> 50–100 &nbsp;
-      <span style="color:red;">■</span> &gt;100
-      </p>
-
-      <p><b>Total simulated trips (all sections):</b> {total_trips}</p>
+                font-size:14px; padding: 10px">
+    <p><b>MATSim Simulation Results – Le Marais</b></p>
+    <p><span style="color:green;">🟢 Green lines:</span> MATSim bike links with traffic</p>
+    <p><span style="color:#cccccc;">⚪ Grey lines:</span> Street background (SectionGraphParis)</p>
+    <br>
+    <p><b>Traffic Volume (Line Thickness):</b></p>
+    <p>Very thin: &lt;5 | Thin: 5–20 | Medium: 20–50 | Thick: 50–100 | Very thick: &gt;100 trips</p>
+    <br>
+    <p><b>Total bike trips (sum over links): {int(total_trips):,}</b></p>
     </div>
     '''
     m.get_root().html.add_child(folium.Element(legend_html))
 
-    # Save map
+    # 4) Save map
     m.save(output_html)
     print(f"\n✅ Map saved to: {output_html}")
-    print("📁 Open it in your browser to explore the layers.")
+    print("📁 Open it in your browser to explore.")
 
-    # Some basic stats
+    # 5) Console stats
+    print("\n📊 Statistics:")
+    print(f"   - Background sections (Le Marais): {bg_count}")
+    print(f"   - Traffic links drawn: {traffic_count}")
+    print(f"   - Total simulated trips (sum(volume)): {int(total_trips)}")
+
     if len(df_geom) > 0:
-        print("\n🏙️ Arrondissement distribution (in final map):")
-        arr_counts = df_geom['city_name'].value_counts().head(5)
+        print("\n🏙️ Arrondissement distribution (background):")
+        arr_counts = df_geom["city_name"].value_counts()
         for arr, count in arr_counts.items():
             print(f"   - {arr}: {count} sections")
 
-if __name__ == '__main__':
-    # Typical Le Marais / central Paris arrondissements
-    le_marais_arr = [
-        "1er Arrondissement",
-        "2e Arrondissement",
-        "3e Arrondissement",
-        "4e Arrondissement",
-    ]
 
-    create_matsim_map(
-        geom_file='SectionGraphParis.csv',
-        links_file='output/output_links.csv.gz',
-        mapping_file='network_section_mapping.csv',
-        output_html='simulation_map.html',
-        max_sections=None,
-        arrondissements=le_marais_arr
-    )
+# -----------------------------
+# MAIN
+# -----------------------------
+
+if __name__ == "__main__":
+    create_matsim_map()

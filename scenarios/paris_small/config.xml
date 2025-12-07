@@ -2,24 +2,18 @@
 <!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
 <config>
 
-    <!-- ================= GLOBAL ================= -->
-    <module name="global">
-        <param name="randomSeed" value="12345" />
-        <!-- your network & plans are in lon/lat -->
-        <param name="coordinateSystem" value="EPSG:4326" />
-    </module>
+	<module name="global">
+		<param name="randomSeed" value="12345" />
+		<param name="coordinateSystem" value="EPSG:2154" />
+	</module>
 
-    <!-- ================= NETWORK ================= -->
-    <module name="network">
-        <param name="inputNetworkFile" value="network.xml" />
-        <param name="inputCRS" value="EPSG:4326" />
-    </module>
+	<module name="network">
+		<param name="inputNetworkFile" value="network.xml" />
+	</module>
 
-    <!-- ================= PLANS ================== -->
-    <module name="plans">
-        <param name="inputPlansFile" value="population_cyclists.xml" />
-        <param name="inputCRS" value="EPSG:4326" />
-    </module>
+	<module name="plans">
+		<param name="inputPlansFile" value="population_cyclists.xml" />
+	</module>
 
     <!-- ================= CONTROLLER ============= -->
     <module name="controller">
@@ -68,6 +62,13 @@
         <parameterset type="activityParams">
             <param name="activityType" value="visit" />
             <param name="typicalDuration" value="01:00:00" />
+        </parameterset>
+
+		<!-- work activity (your destination type) -->
+        <parameterset type="activityParams">
+            <param name="activityType" value="work" />
+            <!-- you can tune this; 8h is typical “work day” -->
+            <param name="typicalDuration" value="08:00:00" />
         </parameterset>
     </module>
 
