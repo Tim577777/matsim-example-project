@@ -48,6 +48,9 @@ output_test/
 *.osm
 data/osm/
 
+# Generated network files (can be regenerated)
+*_connected*
+
 # Generated HTML files (can be regenerated)
 *.html
 comparison_map.html
