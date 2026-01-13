@@ -23,3 +23,46 @@ hs_err_pid*
 # IntelliJ
 /.idea/
 *.iml
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+geovelo_venv/
+venv/
+.venv/
+
+# Output directories (simulation results)
+output/
+output_test/
+
+# Large data files
+*.pbf
+*.osm
+data/osm/
+
+# Generated HTML files (can be regenerated)
+*.html
+comparison_map.html
+test_routes_map.html
+metrics_dashboard.html
+
+# Log files
+*.log
+simulation.log
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
