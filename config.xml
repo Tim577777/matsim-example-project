@@ -6,17 +6,39 @@
 		<param name="coordinateSystem" value="EPSG:4326" />
 	</module>
 	<module name="network">
-		<param name="inputNetworkFile" value="network.xml" />
+    <param name="inputNetworkFile" value="network_sectiongraph_connected.xml" />
 	</module>
+	<!-- Population is generated automatically by RunParisCyclingSimulation using OSM weights -->
+	<!-- <module name="plans">
+		<param name="inputPlansFile" value="population_geovelo.xml" />
+	</module> -->
 	<module name="controller">
 		<param name="outputDirectory" value="./output" />
 		<param name="lastIteration" value="0" />
 	</module>
+	<module name="planCalcScore">
+		<parameterset type="activityParams">
+			<param name="activityType" value="origin" />
+			<param name="typicalDuration" value="12:00:00" />
+		</parameterset>
+		<parameterset type="activityParams">
+			<param name="activityType" value="destination" />
+			<param name="typicalDuration" value="12:00:00" />
+		</parameterset>
+	</module>
 	<module name="routing">
 		<param name="networkModes" value="bike" />
+		<param name="networkRouteConsistencyCheck" value="disable" />
+		<param name="accessEgressType" value="accessEgressModeToLink" />
 	</module>
 	<module name="qsim">
 		<param name="mainMode" value="bike" />
+	</module>
+	<module name="strategy">
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="ReRoute" />
+			<param name="weight" value="1.0" />
+		</parameterset>
 	</module>
 	<module name="bicycle">
 		<param name="marginalUtilityOfInfrastructure_m" value="-0.0002" />

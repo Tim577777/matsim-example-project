@@ -1,93 +1,94 @@
-# matsim-example-project
+# Paris Cycling Simulation - MATSim vs Geovelo Comparison
 
-A small example of how to use MATSim as a library.
+## Project Goal
 
-## Paris Cycling Simulation
+This project aims to create a **reality-based cycling simulation** for Paris arrondissements 1-4 using the **MATSim agent algorithm** and compare the simulation results with **Geovelo's actual cycling volumes**.
 
-### Quick Start - Run Simulation
+### Core Concept
 
-**Easiest way (GUI - Recommended):**
-```bash
-# First build the JAR (if not already built)
-./mvnw clean package
+1. **MATSim Agents Simulation**: Model cyclist movement using agents in Paris arrondissements 1-4
+   - Generate synthetic population of cyclists
+   - Simulate their movement through the network
+   - Calculate link-level traffic volumes
 
-# Then run GUI
-java -jar matsim-example-project-0.0.1-SNAPSHOT.jar
-```
-In the GUI: Select `scenarios/paris_small/config.xml` and click "Run".
+2. **Reference (Geovelo aggregate)**: Use Geovelo's actual cycling volumes as comparison baseline
+   - Aggregated data from Paris arrondissements 1-4
+   - Monthly average cycling volumes
 
-**Command line (alternative):**
+3. **Comparison**: Evaluate how well the agent simulation can model real cycling volumes
+   - Correlations (Pearson, Spearman)
+   - Mean Absolute Error (MAE)
+   - Top-5% link overlap
+   - Gini coefficient (distribution inequality)
+
+## Project Structure
+
+### Files
+
+**Geovelo Data:**
+- `SectionGraphParis.csv` - Network sections (geometry, arrondissement)
+- `SectionStatsParis2024Monthly.csv` - Actual cycling volumes (monthly averages)
+
+**MATSim Simulation:**
+- `network_sectiongraph_connected.xml` - MATSim network (arrondissements 1-4)
+- `network_sectiongraph_section_mapping.csv` - Link-to-section mapping
+- `config.xml` - MATSim configuration
+- `osm_node_weights.csv`, `osm_zone_weights.csv` - OSM-based weights for population generation
+
+**Code:**
+- `java/org/matsim/project/paris/RunParisCyclingSimulation.java` - Main simulation
+- `java/org/matsim/project/paris/ParisPopulationGenerator.java` - Population generation
+- `java/org/matsim/project/paris/EventsToLinkVolumes.java` - Results extraction
+- `metrics_dashboard.py` - Comparison dashboard
+
+**Output:**
+- `output/output_links.csv.gz` - Simulation link-level traffic volumes
+
+## Usage
+
+### 1. Run Simulation
+
 ```bash
 ./mvnw exec:java -Dexec.mainClass="org.matsim.project.paris.RunParisCyclingSimulation"
 ```
 
-**Note:** Make sure `network.xml` and `population_v3.xml` exist in `scenarios/paris_small/` before running.
-If they don't exist, generate them first (see `scenarios/paris_small/README.md` for details).
+### 2. Extract Results
 
-For detailed instructions, see `scenarios/paris_small/README.md`.
-
-By default, this project uses the latest (pre-)release. In order to use a different version, edit `pom.xml`.
-
-A recommended directory structure is as follows:
-* `src` for sources
-* `original-input-data` for original input data (typically not in MATSim format)
-* `scenarios` for MATSim scenarios, i.e. MATSim input and output data.  A good way is the following:
-  * One subdirectory for each scenario, e.g. `scenarios/mySpecialScenario01`.
-  * This minimally contains a config file, a network file, and a population file.
-  * Output goes one level down, e.g. `scenarios/mySpecialScenario01/output-from-a-good-run/...`.
-  
-  
-### Import into eclipse
-
-1. download a modern version of eclipse. This should have maven and git included by default.
-1. `file->import->git->projects from git->clone URI` and clone as specified above.  _It will go through a 
-sequence of windows; it is important that you import as 'general project'._
-1. `file->import->maven->existing maven projects`
-
-Sometimes, step 3 does not work, in particular after previously failed attempts.  Sometimes, it is possible to
-right-click to `configure->convert to maven project`.  If that fails, the best thing seems to remove all 
-pieces of the failed attempt in the directory and start over.
-
-### Import into IntelliJ
-
-`File -> New -> Project from Version Control` paste the repository url and hit 'clone'. IntelliJ usually figures out
-that the project is a maven project. If not: `Right click on pom.xml -> import as maven project`.
-
-### Java Version
-
-The project uses Java 11. Usually a suitable SDK is packaged within IntelliJ or Eclipse. Otherwise, one must install a 
-suitable sdk manually, which is available [here](https://openjdk.java.net/)
-
-### Building and Running it locally
-
-You can build an executable jar-file by executing the following command:
-
-```sh
-./mvnw clean package
+```bash
+./mvnw exec:java -Dexec.mainClass="org.matsim.project.paris.EventsToLinkVolumes" \
+  -Dexec.args="output/ITERS/it.0/0.events.xml.gz network_sectiongraph_connected.xml output/output_links.csv.gz bike"
 ```
 
-or on Windows:
+### 3. Generate Dashboard
 
-```sh
-mvnw.cmd clean package
+```bash
+python3 metrics_dashboard.py
 ```
 
-This will download all necessary dependencies (it might take a while the first time it is run) and create a file `matsim-example-project-0.0.1-SNAPSHOT.jar` in the top directory. This jar-file can either be double-clicked to start the MATSim GUI, or executed with Java on the command line:
+Open `metrics_dashboard.html` in your browser to compare:
+- **MATSim Agents Simulation** results
+- **Reference (Geovelo aggregate)** data
+- Comparison metrics (correlations, MAE, etc.)
 
-```sh
-java -jar matsim-example-project-0.0.1-SNAPSHOT.jar
+### 4. Open All Visualizations (Quick Start)
+
+To open all visualizations (dashboard, main map, and test routes map) at once:
+
+```bash
+./open_all_visualizations.sh
 ```
 
+This will:
+1. Generate the metrics dashboard (`metrics_dashboard.html`)
+2. Generate the main comparison map (`comparison_map.html`)
+3. Generate the test routes map (`test_routes_map.html`)
+4. Open all three in your browser (three tabs)
 
+## Objective
 
-### Licenses
-(The following paragraphs need to be adjusted according to the specifications of your project.)
+The goal is to make the agent simulation as close to reality as possible, enabling:
+- Understanding cyclist behavior patterns
+- Evaluating network utilization
+- Testing different scenarios (infrastructure changes, policies)
 
-The **MATSim program code** in this repository is distributed under the terms of the [GNU General Public License as published by the Free Software Foundation (version 2)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html). The MATSim program code are files that reside in the `src` directory hierarchy and typically end with `*.java`.
-
-The **MATSim input files, output files, analysis data and visualizations** are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
-<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/80x15.png" /></a><br /> MATSim input files are those that are used as input to run MATSim. They often, but not always, have a header pointing to matsim.org. They typically reside in the `scenarios` directory hierarchy. MATSim output files, analysis data, and visualizations are files generated by MATSim runs, or by postprocessing.  They typically reside in a directory hierarchy starting with `output`.
-
-**Other data files**, in particular in `original-input-data`, have their own individual licenses that need to be individually clarified with the copyright holders.
-
-
+Comparison with Geovelo data helps ensure the simulation is realistic and reliable.

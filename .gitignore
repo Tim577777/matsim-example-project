@@ -17,7 +17,6 @@ hs_err_pid*
 /.classpath
 
 /target/
-/output/
 /test/output/
 /bin/
 

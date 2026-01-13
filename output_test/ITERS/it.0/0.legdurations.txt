@@ -1,0 +1,6 @@
+pattern	0+	5+	10+	15+	20+	25+	30+	35+	40+	45+	50+	55+	60+
+bike interaction---bike interaction	1	6	3	0	0	0	0	0	0	0	0	0	0
+bike interaction---destination	10	0	0	0	0	0	0	0	0	0	0	0	0
+origin---bike interaction	10	0	0	0	0	0	0	0	0	0	0	0	0
+
+average leg duration: 179.83333333333334 seconds = 00:02:59

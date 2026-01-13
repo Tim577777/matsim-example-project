@@ -29,6 +29,11 @@
 			<artifactId>bicycle</artifactId>
 			<version>2025.0</version>
 		</dependency>
+		<dependency>
+			<groupId>org.matsim.contrib</groupId>
+			<artifactId>osm</artifactId>
+			<version>2025.0</version>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -48,11 +53,11 @@
 				<artifactId>exec-maven-plugin</artifactId>
 				<version>3.1.0</version>
 				<configuration>
-					<mainClass>org.matsim.project.paris.RunParisCyclingSimulation</mainClass>
-					<options>
-						<option>-Djava.awt.headless=true</option>
-						<option>-Xmx4G</option>
-					</options>
+					<!-- No default mainClass - specify via -Dexec.mainClass when running -->
+					<jvmArgs>
+						<jvmArg>-Djava.awt.headless=true</jvmArg>
+						<jvmArg>-Xmx8G</jvmArg>
+					</jvmArgs>
 				</configuration>
 			</plugin>
 		</plugins>
