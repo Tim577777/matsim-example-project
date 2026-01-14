@@ -27,14 +27,29 @@ TARGET_ARR = {"1er Arrondissement", "2e Arrondissement", "3e Arrondissement", "4
 
 def load_links(path, convert_to_trip_volumes=False):
     # Try comma first, then semicolon (for backward compatibility)
-    try:
-        df = pd.read_csv(path, sep=",")
-    except:
-        df = pd.read_csv(path, sep=";")
+    # Check which separator works by looking for volume column
+    df = None
+    for sep in [",", ";"]:
+        try:
+            test_df = pd.read_csv(path, sep=sep, nrows=1)
+            # Check if we have a reasonable number of columns (more than 1)
+            # and if volume column exists
+            vol_col = next((c for c in ["vol_bike", "vol", "volume", "count"] if c in test_df.columns), None)
+            if vol_col is not None and len(test_df.columns) > 1:
+                df = pd.read_csv(path, sep=sep)
+                break
+        except:
+            continue
+    
+    if df is None:
+        raise RuntimeError(f"Could not read {path} with comma or semicolon separator")
+    
     vol_col = next((c for c in ["vol_bike", "vol", "volume", "count"] if c in df.columns), None)
     if vol_col is None:
         raise RuntimeError(f"No volume column in {path}")
     df = df.rename(columns={vol_col: "volume"})
+    # Ensure volume is numeric
+    df["volume"] = pd.to_numeric(df["volume"], errors="coerce").fillna(0.0)
     
     # Convert link volumes to trip volumes if requested
     if convert_to_trip_volumes:
@@ -88,6 +103,8 @@ def load_geovelo_links(filtered_mapping):
     # Return as sections (not links) - use section_id as "link" for display purposes
     # This keeps Geovelo data independent of MATSim network structure
     df = all_sections_df.rename(columns={"section_id": "link", "freq_sum": "volume"})
+    # Ensure volume is numeric
+    df["volume"] = pd.to_numeric(df["volume"], errors="coerce").fillna(0.0)
     return df[["link", "volume"]]
 
 
@@ -333,6 +350,10 @@ def align_and_compare(df_a, df_b):
     df_b = df_b.copy()
     df_a["link"] = df_a["link"].astype(str)
     df_b["link"] = df_b["link"].astype(str)
+    
+    # Ensure volume columns are numeric (safety check)
+    df_a["volume"] = pd.to_numeric(df_a["volume"], errors="coerce").fillna(0.0)
+    df_b["volume"] = pd.to_numeric(df_b["volume"], errors="coerce").fillna(0.0)
     
     # Calculate top-5% from each dataset separately BEFORE merging
     # This ensures fair comparison even when datasets have different sizes

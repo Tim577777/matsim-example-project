@@ -198,8 +198,13 @@ def load_matsim_data():
     
     # Load MATSim link volumes (uses comma separator)
     matsim = pd.read_csv(MATSIM_LINKS, sep=',')
-    vol_col = 'vol_bike' if 'vol_bike' in matsim.columns else 'volume'
+    # Find volume column (same logic as metrics_dashboard.py)
+    vol_col = next((c for c in ["vol_bike", "vol", "volume", "count"] if c in matsim.columns), None)
+    if vol_col is None:
+        raise RuntimeError(f"No volume column in {MATSIM_LINKS}")
     matsim = matsim.rename(columns={vol_col: 'volume'})
+    # Ensure volume is numeric
+    matsim['volume'] = pd.to_numeric(matsim['volume'], errors='coerce').fillna(0.0)
     
     # Get actual trips count from events file (same as dashboard)
     trips_per_day = count_trips_from_events(MATSIM_EVENTS, monthly=False)

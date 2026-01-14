@@ -1,26 +1,26 @@
-2026-01-13T18:16:12,483  INFO Gbl:64 JVM: 23.0.2; Azul Systems, Inc.; mixed mode, sharing; 64-bit
-2026-01-13T18:16:12,484  INFO Gbl:68 OS: Mac OS X; 15.6.1; aarch64
-2026-01-13T18:16:12,484  INFO Gbl:71 CPU cores: 8
-2026-01-13T18:16:12,485  INFO Gbl:72 max. Memory: 2048.0MB (2147483648B)
-2026-01-13T18:16:12,486  INFO Gbl:114 MATSim-Build: r7f2ea0d07d20e164b577066595eddc23e3659473 ({2025-04-11 08:55:36})
-2026-01-13T18:16:12,486  INFO Gbl:76 Command: org.apache.maven.wrapper.MavenWrapperMain exec:java -Dexec.mainClass=org.matsim.project.paris.RunParisCyclingSimulationTest
-2026-01-13T18:16:12,489  INFO MemoryObserver:42 used RAM: 81 MB  free: 31 MB  total: 113 MB
-2026-01-13T18:16:12,489  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.core.controler.ControlerDefaultsModule$1 with priority 0.0
-2026-01-13T18:16:12,551  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.guice.DependencyGraphControlerListener with priority 0.0
-2026-01-13T18:16:12,592  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.counts.CountsControlerListener with priority 0.0
-2026-01-13T18:16:12,592  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.analysis.ModeChoiceCoverageControlerListener with priority 0.0
-2026-01-13T18:16:12,593  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.analysis.ModeStatsControlerListener with priority 0.0
-2026-01-13T18:16:12,593  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.analysis.ScoreStatsControlerListener with priority 0.0
-2026-01-13T18:16:12,593  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.contrib.bicycle.BicycleModule$ConsistencyCheck with priority 0.0
-2026-01-13T18:16:12,593  WARN BicycleModule$ConsistencyCheck:92 There is no vehicle type 'bicycle' specified in the vehicle types. Can't check the consistency of the maximum velocity in the bicycle vehicle type and the bicycle config group. Should at least be approximately the same and randomization should be enabled.
-2026-01-13T18:16:12,593  WARN BicycleModule$ConsistencyCheck:108 bicycle not specified as main mode.
-2026-01-13T18:16:12,593  INFO ControlerListenerManagerImpl:115 all ControlerStartupListeners called.
-2026-01-13T18:16:12,593  INFO ControllerUtils:99 config dump before iterations start
-2026-01-13T18:16:12,600  INFO ControllerUtils:105 === logging config.xml skipped ===
-2026-01-13T18:16:12,600  INFO ControllerUtils:106 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:12,601  INFO ControllerUtils:110 Complete config dump done.
-2026-01-13T18:16:12,601  INFO ControllerUtils:111 Checking consistency of config...
-2026-01-13T18:16:12,601  INFO ScoringConfigGroup$ScoringParameterSet:1607 NO OPENING OR CLOSING TIMES DEFINED!
+2026-01-14T10:32:36,063  INFO Gbl:64 JVM: 23.0.2; Azul Systems, Inc.; mixed mode, sharing; 64-bit
+2026-01-14T10:32:36,063  INFO Gbl:68 OS: Mac OS X; 15.6.1; aarch64
+2026-01-14T10:32:36,063  INFO Gbl:71 CPU cores: 8
+2026-01-14T10:32:36,064  INFO Gbl:72 max. Memory: 2048.0MB (2147483648B)
+2026-01-14T10:32:36,065  INFO Gbl:114 MATSim-Build: r7f2ea0d07d20e164b577066595eddc23e3659473 ({2025-04-11 08:55:36})
+2026-01-14T10:32:36,065  INFO Gbl:76 Command: org.apache.maven.wrapper.MavenWrapperMain exec:java -Dexec.mainClass=org.matsim.project.paris.RunParisCyclingSimulationTest
+2026-01-14T10:32:36,067  INFO MemoryObserver:42 used RAM: 81 MB  free: 38 MB  total: 120 MB
+2026-01-14T10:32:36,067  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.core.controler.ControlerDefaultsModule$1 with priority 0.0
+2026-01-14T10:32:36,132  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.guice.DependencyGraphControlerListener with priority 0.0
+2026-01-14T10:32:36,178  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.counts.CountsControlerListener with priority 0.0
+2026-01-14T10:32:36,179  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.analysis.ModeChoiceCoverageControlerListener with priority 0.0
+2026-01-14T10:32:36,179  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.analysis.ModeStatsControlerListener with priority 0.0
+2026-01-14T10:32:36,179  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.analysis.ScoreStatsControlerListener with priority 0.0
+2026-01-14T10:32:36,179  INFO ControlerListenerManagerImpl:112 calling notifyStartup on org.matsim.contrib.bicycle.BicycleModule$ConsistencyCheck with priority 0.0
+2026-01-14T10:32:36,179  WARN BicycleModule$ConsistencyCheck:92 There is no vehicle type 'bicycle' specified in the vehicle types. Can't check the consistency of the maximum velocity in the bicycle vehicle type and the bicycle config group. Should at least be approximately the same and randomization should be enabled.
+2026-01-14T10:32:36,179  WARN BicycleModule$ConsistencyCheck:108 bicycle not specified as main mode.
+2026-01-14T10:32:36,179  INFO ControlerListenerManagerImpl:115 all ControlerStartupListeners called.
+2026-01-14T10:32:36,180  INFO ControllerUtils:99 config dump before iterations start
+2026-01-14T10:32:36,187  INFO ControllerUtils:105 === logging config.xml skipped ===
+2026-01-14T10:32:36,187  INFO ControllerUtils:106 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,187  INFO ControllerUtils:110 Complete config dump done.
+2026-01-14T10:32:36,187  INFO ControllerUtils:111 Checking consistency of config...
+2026-01-14T10:32:36,188  INFO ScoringConfigGroup$ScoringParameterSet:1607 NO OPENING OR CLOSING TIMES DEFINED!
 
 There is no activity type that has an opening *and* closing time (or opening time and late penalty) defined.
 This usually means that the activity chains can be shifted by an arbitrary
@@ -29,292 +29,292 @@ resulting in wrong results / traffic patterns.
 If you are using MATSim without time adaptation, you can ignore this warning.
 
 
-2026-01-13T18:16:12,601  INFO VspConfigConsistencyCheckerImpl:62 NOT running vsp config consistency check because vsp defaults checking level is set to IGNORE
-2026-01-13T18:16:12,602  INFO ControllerUtils:113 Checking consistency of config done.
-2026-01-13T18:16:12,603  INFO PrepareForSimImpl:125 Network seems to be multimodal. Create car-only network which is handed over to PersonPrepareForSim.
-2026-01-13T18:16:12,604  INFO NetworkImpl:165  node # 1
-2026-01-13T18:16:12,604  INFO NetworkImpl:165  node # 4
-2026-01-13T18:16:12,604  INFO NetworkImpl:165  node # 16
-2026-01-13T18:16:12,604  INFO NetworkImpl:165  node # 64
-2026-01-13T18:16:12,604  INFO NetworkImpl:165  node # 256
-2026-01-13T18:16:12,604  INFO NetworkImpl:165  node # 1024
-2026-01-13T18:16:12,605  INFO NetworkImpl:165  node # 4096
-2026-01-13T18:16:12,607  INFO NetworkImpl:161  link # 1
-2026-01-13T18:16:12,607  INFO NetworkImpl:161  link # 4
-2026-01-13T18:16:12,607  INFO NetworkImpl:161  link # 16
-2026-01-13T18:16:12,607  INFO NetworkImpl:161  link # 64
-2026-01-13T18:16:12,608  INFO NetworkImpl:161  link # 256
-2026-01-13T18:16:12,609  INFO NetworkImpl:161  link # 1024
-2026-01-13T18:16:12,614  INFO NetworkImpl:161  link # 4096
-2026-01-13T18:16:12,639  INFO NetworkImpl:161  link # 16384
-2026-01-13T18:16:12,669  INFO Counter:70 [VehiclesImpl] added vehicle # 1
-2026-01-13T18:16:12,669  INFO Counter:70 [VehiclesImpl] added vehicle # 2
-2026-01-13T18:16:12,669  INFO Counter:70 [VehiclesImpl] added vehicle # 4
-2026-01-13T18:16:12,669  INFO Counter:70 [VehiclesImpl] added vehicle # 8
-2026-01-13T18:16:12,684  INFO SpeedyALTData:51 find dead ends...
-2026-01-13T18:16:12,687  INFO SpeedyALTData:132 calculate landmarks...
-2026-01-13T18:16:12,761  INFO SpeedyALTData:173 calculate min travelcost...
-2026-01-13T18:16:12,773  INFO SpeedyALTData:51 find dead ends...
-2026-01-13T18:16:12,775  INFO SpeedyALTData:132 calculate landmarks...
-2026-01-13T18:16:12,819  INFO SpeedyALTData:173 calculate min travelcost...
-2026-01-13T18:16:12,824  INFO NetworkImpl:165  node # 1
-2026-01-13T18:16:12,824  INFO NetworkImpl:165  node # 4
-2026-01-13T18:16:12,824  INFO NetworkImpl:165  node # 16
-2026-01-13T18:16:12,824  INFO NetworkImpl:165  node # 64
-2026-01-13T18:16:12,824  INFO NetworkImpl:165  node # 256
-2026-01-13T18:16:12,825  INFO NetworkImpl:165  node # 1024
-2026-01-13T18:16:12,825  INFO NetworkImpl:165  node # 4096
-2026-01-13T18:16:12,827  INFO NetworkImpl:161  link # 1
-2026-01-13T18:16:12,827  INFO NetworkImpl:161  link # 4
-2026-01-13T18:16:12,827  INFO NetworkImpl:161  link # 16
-2026-01-13T18:16:12,828  INFO NetworkImpl:161  link # 64
-2026-01-13T18:16:12,828  INFO NetworkImpl:161  link # 256
-2026-01-13T18:16:12,829  INFO NetworkImpl:161  link # 1024
-2026-01-13T18:16:12,832  INFO NetworkImpl:161  link # 4096
-2026-01-13T18:16:12,839  INFO NetworkImpl:161  link # 16384
-2026-01-13T18:16:12,849  WARN RandomizingTimeDistanceTravelDisutilityFactory:113 There will be no routing randomness. The randomization of the travel disutility requires the monetary distance rate to be different than zero. Continuing anyway.
-2026-01-13T18:16:12,849  WARN RandomizingTimeDistanceTravelDisutilityFactory:118 There will be no routing randomness. The randomization of the travel disutility requires the travel time cost rate to be different than zero. Continuing anyway.
-2026-01-13T18:16:12,850  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
-2026-01-13T18:16:12,860  INFO SpeedyALTData:51 find dead ends...
-2026-01-13T18:16:12,862  INFO SpeedyALTData:132 calculate landmarks...
-2026-01-13T18:16:12,941  INFO SpeedyALTData:173 calculate min travelcost...
-2026-01-13T18:16:12,949  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
-2026-01-13T18:16:12,957  INFO NetworkImpl:419 building QuadTree for nodes: xrange(1.3202531,3.3692145); yrange(47.846527200000004,49.8726161)
-2026-01-13T18:16:12,974  INFO NetworkImpl:428 Building QuadTree took 0.018 seconds.
-2026-01-13T18:16:12,979  INFO Counter:70 [PersonPrepareForSim] handled person # 1
-2026-01-13T18:16:12,979  INFO Counter:70 [PersonPrepareForSim] handled person # 2
-2026-01-13T18:16:12,981  INFO Counter:70 [PersonPrepareForSim] handled person # 4
-2026-01-13T18:16:12,983  INFO Counter:70 [PersonPrepareForSim] handled person # 8
-2026-01-13T18:16:12,986  INFO Counter:75 [PersonPrepareForSim] handled person # 10
-2026-01-13T18:16:12,989  INFO AbstractController:136 ###################################################
-2026-01-13T18:16:12,989  INFO AbstractController:137 ### ITERATION 0 BEGINS
-2026-01-13T18:16:12,989  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.analysis.LegTimesControlerListener with priority 0.0
-2026-01-13T18:16:12,989  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityEndEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityStartEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityEndEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityStartEvent
-2026-01-13T18:16:12,990  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.analysis.LegHistogramListener with priority 0.0
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
-2026-01-13T18:16:12,990  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonStuckEvent
-2026-01-13T18:16:12,991  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
-2026-01-13T18:16:12,991  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:12,991  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
-2026-01-13T18:16:12,991  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
-2026-01-13T18:16:12,991  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonStuckEvent
-2026-01-13T18:16:12,991  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.analysis.LinkStatsControlerListener with priority 0.0
-2026-01-13T18:16:12,991  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.core.replanning.ReplanningContextImpl with priority 0.0
-2026-01-13T18:16:12,991  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.core.scoring.ScoringFunctionsForPopulation$$Lambda/0x00007ff8015025f0 with priority 0.0
-2026-01-13T18:16:13,003  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.core.scoring.ExperiencedPlansServiceImpl$1 with priority 0.0
-2026-01-13T18:16:13,003  INFO ControlerListenerManagerImpl:159 [it.0] all ControlerIterationStartsListeners called.
-2026-01-13T18:16:13,003  INFO ControlerListenerManagerImpl:242 calling notifyBeforeMobsim on org.matsim.core.controler.corelisteners.EventsHandlingImpl with priority 0.0
-2026-01-13T18:16:13,003  INFO EventsManagerImpl:173 resetting Event-Handlers
-2026-01-13T18:16:13,003  INFO EventsManagerImpl:180   org.matsim.core.scoring.ScoringFunctionsForPopulation
-2026-01-13T18:16:13,003  INFO EventsManagerImpl:180   org.matsim.analysis.VolumesAnalyzer
-2026-01-13T18:16:13,004  INFO EventsManagerImpl:180   org.matsim.contrib.bicycle.BicycleScoreEventsCreator
-2026-01-13T18:16:13,004  INFO EventsManagerImpl:180   org.matsim.analysis.LegHistogram
-2026-01-13T18:16:13,004  INFO EventsManagerImpl:180   org.matsim.analysis.CalcLegTimes
-2026-01-13T18:16:13,006  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
-2026-01-13T18:16:13,006  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:13,006  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.Event
-2026-01-13T18:16:13,007  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
-2026-01-13T18:16:13,007  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
-2026-01-13T18:16:13,007  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.Event
-2026-01-13T18:16:13,007  INFO ControlerListenerManagerImpl:242 calling notifyBeforeMobsim on org.matsim.core.controler.corelisteners.PlansDumpingImpl with priority 0.0
-2026-01-13T18:16:13,007  INFO PlansDumpingImpl:77 dumping plans...
-2026-01-13T18:16:13,012  INFO Counter:70 [PopulationWriter] dumped person # 1
-2026-01-13T18:16:13,012  INFO Counter:70 [PopulationWriter] dumped person # 2
-2026-01-13T18:16:13,012  INFO Counter:70 [PopulationWriter] dumped person # 4
-2026-01-13T18:16:13,013  INFO Counter:70 [PopulationWriter] dumped person # 8
-2026-01-13T18:16:13,017  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 1
-2026-01-13T18:16:13,018  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 2
-2026-01-13T18:16:13,018  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 4
-2026-01-13T18:16:13,019  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 8
-2026-01-13T18:16:13,019  INFO Counter:75 [ParallelPopulationWriterV6] dumped person # 10
-2026-01-13T18:16:13,019  INFO PopulationWriter:150 Population written to: output_test/ITERS/it.0/0.plans.xml.gz
-2026-01-13T18:16:13,020  INFO Counter:75 [PopulationWriter] dumped person # 10
-2026-01-13T18:16:13,020  INFO PlansDumpingImpl:94 finished plans dump.
-2026-01-13T18:16:13,021  INFO ControlerListenerManagerImpl:248 calling notifyBeforeMobsim on org.matsim.core.population.VspPlansCleaner with priority 0.0
-2026-01-13T18:16:13,021  INFO ControlerListenerManagerImpl:251 [it.0] all ControlerBeforeMobsimListeners called.
-2026-01-13T18:16:13,021  INFO PrepareForMobsimImpl:86 Network seems to be multimodal. Create car-only network which is handed over to PersonPrepareForSim.
-2026-01-13T18:16:13,021  INFO NetworkImpl:165  node # 1
-2026-01-13T18:16:13,021  INFO NetworkImpl:165  node # 4
-2026-01-13T18:16:13,021  INFO NetworkImpl:165  node # 16
-2026-01-13T18:16:13,021  INFO NetworkImpl:165  node # 64
-2026-01-13T18:16:13,021  INFO NetworkImpl:165  node # 256
-2026-01-13T18:16:13,021  INFO NetworkImpl:165  node # 1024
-2026-01-13T18:16:13,022  INFO NetworkImpl:165  node # 4096
-2026-01-13T18:16:13,025  INFO NetworkImpl:161  link # 1
-2026-01-13T18:16:13,025  INFO NetworkImpl:161  link # 4
-2026-01-13T18:16:13,025  INFO NetworkImpl:161  link # 16
-2026-01-13T18:16:13,025  INFO NetworkImpl:161  link # 64
-2026-01-13T18:16:13,025  INFO NetworkImpl:161  link # 256
-2026-01-13T18:16:13,025  INFO NetworkImpl:161  link # 1024
-2026-01-13T18:16:13,027  INFO NetworkImpl:161  link # 4096
-2026-01-13T18:16:13,032  INFO NetworkImpl:161  link # 16384
-2026-01-13T18:16:13,042  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
-2026-01-13T18:16:13,045  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
-2026-01-13T18:16:13,048  INFO Counter:70 [PersonPrepareForSim] handled person # 1
-2026-01-13T18:16:13,048  INFO Counter:70 [PersonPrepareForSim] handled person # 2
-2026-01-13T18:16:13,048  INFO Counter:70 [PersonPrepareForSim] handled person # 4
-2026-01-13T18:16:13,048  INFO Counter:70 [PersonPrepareForSim] handled person # 8
-2026-01-13T18:16:13,048  INFO Counter:75 [PersonPrepareForSim] handled person # 10
-2026-01-13T18:16:13,083  INFO MobsimListenerManager:50 calling addQueueSimulationListener
-2026-01-13T18:16:13,084  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimBeforeCleanupListener
-2026-01-13T18:16:13,084  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimAfterSimStepListener
-2026-01-13T18:16:13,084  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimInitializedListener
-2026-01-13T18:16:13,084  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.vis.snapshotwriters.SnapshotWriterManager
-2026-01-13T18:16:13,084  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimListener
-2026-01-13T18:16:13,089  INFO QSimProvider:131 Added MobsimEngine class org.matsim.core.mobsim.qsim.ActivityEngineDefaultImpl
-2026-01-13T18:16:13,089  INFO QSimProvider:137 Added Activityhandler class org.matsim.core.mobsim.qsim.ActivityEngineDefaultImpl
-2026-01-13T18:16:13,142  INFO QSimProvider:131 Added MobsimEngine class org.matsim.core.mobsim.qsim.qnetsimengine.QNetsimEngineWithThreadpool
-2026-01-13T18:16:13,142  INFO QSimProvider:143 Added DepartureHandler class org.matsim.core.mobsim.qsim.qnetsimengine.NetworkModeDepartureHandlerDefaultImpl
-2026-01-13T18:16:13,143  INFO QSimProvider:131 Added MobsimEngine class org.matsim.core.mobsim.qsim.DefaultTeleportationEngine
-2026-01-13T18:16:13,143  INFO QSimProvider:143 Added DepartureHandler class org.matsim.core.mobsim.qsim.DefaultTeleportationEngine
-2026-01-13T18:16:13,143  INFO QSimProvider:149 Added AgentSource class org.matsim.core.mobsim.qsim.agents.PopulationAgentSource
-2026-01-13T18:16:13,143  INFO MobsimListenerManager:50 calling addQueueSimulationListener
-2026-01-13T18:16:13,143  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.qsim.messagequeueengine.MessageQueueEngine
-2026-01-13T18:16:13,143  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimBeforeSimStepListener
-2026-01-13T18:16:13,143  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimListener
-2026-01-13T18:16:13,143  INFO QSimProvider:155 Added MobsimListener class org.matsim.core.mobsim.qsim.messagequeueengine.MessageQueueEngine
-2026-01-13T18:16:13,145  INFO PopulationUtils:1292 adding scenario element for allpersons container
-2026-01-13T18:16:13,145  INFO PopulationImpl:111  person # 1
-2026-01-13T18:16:13,145  INFO PopulationImpl:111  person # 4
-2026-01-13T18:16:13,145  INFO VehicleUtils:431 adding scenario element for allvehicles container
-2026-01-13T18:16:13,145  INFO Counter:70 [VehiclesImpl] added vehicle # 1
-2026-01-13T18:16:13,145  INFO Counter:70 [VehiclesImpl] added vehicle # 2
-2026-01-13T18:16:13,146  INFO Counter:70 [VehiclesImpl] added vehicle # 4
-2026-01-13T18:16:13,146  INFO Counter:70 [VehiclesImpl] added vehicle # 8
-2026-01-13T18:16:13,159  INFO AbstractQNetsimEngine:418 Assigned 13382 nodes and 29640 links to QSimEngineRunner #0
-2026-01-13T18:16:13,160  INFO EventsManagerImpl:116  event # 1
-2026-01-13T18:16:13,161  INFO EventsManagerImpl:116  event # 4
-2026-01-13T18:16:13,161  INFO EventsManagerImpl:116  event # 16
-2026-01-13T18:16:13,161  INFO AbstractQNetsimEngine:356 SIMULATION (QNetsimEngine) AT 09:00:00 : #links=0 #nodes=0
-2026-01-13T18:16:13,163  INFO EventsManagerImpl:116  event # 64
-2026-01-13T18:16:13,164  INFO QSim:552 SIMULATION (NEW QSim) AT 09:00:00 : #Veh=10 lost=0 simT=0.0s realT=0s; (s/r): 0.0
-2026-01-13T18:16:13,170  INFO EventsManagerImpl:116  event # 256
-2026-01-13T18:16:13,182  INFO EventsManagerImpl:116  event # 1024
-2026-01-13T18:16:13,245  INFO Gbl:196 Thread performance: Thread=class org.matsim.core.events.SimStepParallelEventsManagerImpl$ProcessEventsRunnable0  cpu-time=0.026418sec
-2026-01-13T18:16:13,245  INFO AbstractController$9:237 ### ITERATION 0 fires after mobsim event
-2026-01-13T18:16:13,245  INFO ControlerListenerManagerImpl:269 calling notifyAfterMobsim on org.matsim.analysis.LegTimesControlerListener with priority 0.0
-2026-01-13T18:16:13,246  INFO LegTimesControlerListener:73 [0] average leg duration is: 179 seconds = 00:02:59
-2026-01-13T18:16:13,246  INFO ControlerListenerManagerImpl:269 calling notifyAfterMobsim on org.matsim.core.events.MobsimScopeEventHandling with priority 0.0
-2026-01-13T18:16:13,246  INFO ControlerListenerManagerImpl:269 calling notifyAfterMobsim on org.matsim.core.scoring.EventsToActivities$1 with priority 0.0
-2026-01-13T18:16:13,246  WARN CharyparNagelActivityScoring:271 The first and the last activity do not have the same type. 
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:272 Will score the first activity from midnight to its end, and the last activity from its start to midnight.
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:273 Because of the nonlinear function, this is not the same as scoring from start to end.
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:274 first activity: act [type=origin][coord=[x=2.3371219 | y=48.862117500000004]][linkId=link_20287][startTime=undefined][endTime=09:00:00][duration=undefined][facilityId=null]
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:275 last activity: act [type=destination][coord=[x=2.3299557 | y=48.861031600000004]][linkId=link_29641][startTime=09:03:21][endTime=undefined][duration=undefined][facilityId=null]
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:276 This may also happen when plans are not completed when the simulation ends.
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:278 Additional warnings of this type are suppressed.
-2026-01-13T18:16:13,247  INFO ControlerListenerManagerImpl:272 [it.0] all ControlerAfterMobsimListeners called.
-2026-01-13T18:16:13,247  INFO AbstractController$4:162 ### ITERATION 0 fires scoring event
-2026-01-13T18:16:13,248  INFO ControlerListenerManagerImpl:197 calling notifyScoring on org.matsim.core.scoring.PlansScoringImpl with priority 0.0
-2026-01-13T18:16:13,248  INFO NewScoreAssignerImpl:60 it: 0 msaStart: null
-2026-01-13T18:16:13,249  INFO ControlerListenerManagerImpl:209 [it.0] all ControlerScoringListeners called.
-2026-01-13T18:16:13,249  INFO AbstractController$5:170 ### ITERATION 0 fires iteration end event
-2026-01-13T18:16:13,249  INFO ControlerListenerManagerImpl:172 calling notifyIterationEnds on org.matsim.core.controler.corelisteners.EventsHandlingImpl with priority 0.0
-2026-01-13T18:16:13,249  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.core.events.algorithms.EventWriterXML
-2026-01-13T18:16:13,249  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.core.events.algorithms.EventWriterXML
-2026-01-13T18:16:13,249  INFO ControlerListenerManagerImpl:172 calling notifyIterationEnds on org.matsim.core.scoring.PlansScoringImpl with priority 0.0
-2026-01-13T18:16:13,250  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.counts.CountsControlerListener with priority 0.0
-2026-01-13T18:16:13,250  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.ModeChoiceCoverageControlerListener with priority 0.0
-2026-01-13T18:16:13,250  INFO ModeChoiceCoverageControlerListener:144 -- mode choice coverage (1x) of mode bike = 1.0
-2026-01-13T18:16:13,250  INFO ModeChoiceCoverageControlerListener:144 -- mode choice coverage (5x) of mode bike = 0.0
-2026-01-13T18:16:13,250  INFO ModeChoiceCoverageControlerListener:144 -- mode choice coverage (10x) of mode bike = 0.0
-2026-01-13T18:16:13,251  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.ModeStatsControlerListener with priority 0.0
-2026-01-13T18:16:13,252  INFO ModeStatsControlerListener:133 Mode shares over all 10.0 trips found. MainModeIdentifier: class org.matsim.core.router.DefaultAnalysisMainModeIdentifier
-2026-01-13T18:16:13,252  INFO ModeStatsControlerListener:140 -- mode share of mode bike = 1.0
-2026-01-13T18:16:13,252  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.ScoreStatsControlerListener with priority 0.0
-2026-01-13T18:16:13,252  INFO ScoreStatsControlerListener:154 -- avg. score of the executed plan of each agent: 137.575893700598
-2026-01-13T18:16:13,252  INFO ScoreStatsControlerListener:155 -- avg. score of the worst plan of each agent: 137.575893700598
-2026-01-13T18:16:13,252  INFO ScoreStatsControlerListener:156 -- avg. of the avg. plan score per agent: 137.575893700598
-2026-01-13T18:16:13,253  INFO ScoreStatsControlerListener:157 -- avg. score of the best plan of each agent: 137.575893700598
-2026-01-13T18:16:13,255  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.IterationTravelStatsControlerListener with priority 0.0
-2026-01-13T18:16:13,257  INFO TravelDistanceStats:115 -- average leg distance per plan (executed plans only): 678.4810893365382 meters
-2026-01-13T18:16:13,257  INFO TravelDistanceStats:116 average leg distance per Person (executed plans only): 2035.4432680096147 meters (statistic on all 30 legs which have a finite distance)
-2026-01-13T18:16:13,257  INFO TravelDistanceStats:117 -- average trip distance per plan (executed plans only): 2035.4432680096147 meters
-2026-01-13T18:16:13,257  INFO TravelDistanceStats:118 average trip distance per Person (executed plans only): 2035.4432680096147 meters (statistic on all 10 trips which have a finite distance)
-2026-01-13T18:16:13,257  INFO TravelDistanceStats:119 (TravelDistanceStats takes an average over all legs where the simulation reports travelled (network) distances
-2026-01-13T18:16:13,257  INFO TravelDistanceStats:120 (and teleported legs whose route contains a distance.)
-2026-01-13T18:16:13,269  INFO ActivityWriter:39 Writing all Activities to activitiescsv
-2026-01-13T18:16:13,271  INFO ActivityWriter:59 ...done
-2026-01-13T18:16:13,271  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.LegTimesControlerListener with priority 0.0
-2026-01-13T18:16:13,271  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.analysis.CalcLegTimes
-2026-01-13T18:16:13,271  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.analysis.CalcLegTimes
-2026-01-13T18:16:13,271  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.LegHistogramListener with priority 0.0
-2026-01-13T18:16:13,276  INFO LegHistogramListener:78 number of legs:	60	100%
-2026-01-13T18:16:13,277  INFO LegHistogramListener:85 number of bike legs:	20	33.333333333333336%
-2026-01-13T18:16:13,277  INFO LegHistogramListener:85 number of walk legs:	40	66.66666666666667%
-2026-01-13T18:16:14,181  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.LinkStatsControlerListener with priority 0.0
-2026-01-13T18:16:14,182  INFO ControlerListenerManagerImpl:184 [it.0] all ControlerIterationEndsListeners called.
-2026-01-13T18:16:14,235  INFO AbstractController:184 ### ITERATION 0 ENDS
-2026-01-13T18:16:14,235  INFO AbstractController:185 ###################################################
-2026-01-13T18:16:14,235  INFO MatsimRuntimeModifications:80 S H U T D O W N   ---   start shutdown.
-2026-01-13T18:16:14,235  INFO ControlerListenerManagerImpl:128 calling notifyShutdown on org.matsim.core.controler.corelisteners.EventsHandlingImpl with priority 0.0
-2026-01-13T18:16:14,236  INFO ControlerListenerManagerImpl:128 calling notifyShutdown on org.matsim.core.controler.corelisteners.DumpDataAtEndImpl with priority 0.0
-2026-01-13T18:16:14,236  INFO Counter:70 [PopulationWriter] dumped person # 1
-2026-01-13T18:16:14,236  INFO Counter:70 [PopulationWriter] dumped person # 2
-2026-01-13T18:16:14,236  INFO Counter:70 [PopulationWriter] dumped person # 4
-2026-01-13T18:16:14,237  INFO Counter:70 [PopulationWriter] dumped person # 8
-2026-01-13T18:16:14,237  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 1
-2026-01-13T18:16:14,237  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 2
-2026-01-13T18:16:14,237  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 4
-2026-01-13T18:16:14,237  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 8
-2026-01-13T18:16:14,237  INFO Counter:75 [ParallelPopulationWriterV6] dumped person # 10
-2026-01-13T18:16:14,237  INFO PopulationWriter:150 Population written to: output_test/output_plans.xml.gz
-2026-01-13T18:16:14,238  INFO Counter:75 [PopulationWriter] dumped person # 10
-2026-01-13T18:16:14,238  INFO NetworkWriter:70 Writing network to file: output_test/output_network.xml.gz...
-2026-01-13T18:16:14,376  INFO NetworkWriter:73 done.
-2026-01-13T18:16:14,378  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,379  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,380  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,381  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,382  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,382  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,383  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,383  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,384  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,385  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,386  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,386  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,387  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,387  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,389  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,389  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,390  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,390  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,391  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,393  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,393  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,394  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,394  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,395  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,395  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,395  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
-2026-01-13T18:16:14,397  INFO MatsimVehicleWriter:49 about to write vehicles to: output_test/output_vehicles.xml.gz
-2026-01-13T18:16:14,397  INFO VehicleWriterV2:64 about to write vehicles to: output_test/output_vehicles.xml.gz
-2026-01-13T18:16:14,398  INFO MatsimVehicleWriter:49 about to write vehicles to: output_test/output_allVehicles.xml.gz
-2026-01-13T18:16:14,398  INFO VehicleWriterV2:64 about to write vehicles to: output_test/output_allVehicles.xml.gz
-2026-01-13T18:16:14,398  INFO HouseholdsWriterV10:66 about to write  households to: output_test/output_households.xml.gz
-2026-01-13T18:16:14,399  INFO Counter:75 [HouseholdsWriter] wrote household # 0
-2026-01-13T18:16:14,399  INFO CountsWriterV2:45 Write Counts to output_test/output_counts.xml.gz
-2026-01-13T18:16:14,401  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.ModeChoiceCoverageControlerListener with priority 0.0
-2026-01-13T18:16:14,401  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.ScoreStatsControlerListener with priority 0.0
-2026-01-13T18:16:14,401  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.IterationTravelStatsControlerListener with priority 0.0
-2026-01-13T18:16:14,401  INFO PersonWriter:36 Writing all Persons to personscsv
-2026-01-13T18:16:14,402  INFO PersonWriter:54 ...done
-2026-01-13T18:16:14,402  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.LinkStatsControlerListener with priority 0.0
-2026-01-13T18:16:14,558  INFO ControlerListenerManagerImpl:138 all ControlerShutdownListeners called.
-2026-01-13T18:16:14,558  INFO MatsimRuntimeModifications:103 S H U T D O W N   ---   shutdown completed.
-2026-01-13T18:16:14,558  INFO OutputDirectoryLogging:173 closing the logfile, i.e. messages sent to the logger after this message are not written to the logfile.
+2026-01-14T10:32:36,188  INFO VspConfigConsistencyCheckerImpl:62 NOT running vsp config consistency check because vsp defaults checking level is set to IGNORE
+2026-01-14T10:32:36,189  INFO ControllerUtils:113 Checking consistency of config done.
+2026-01-14T10:32:36,189  INFO PrepareForSimImpl:125 Network seems to be multimodal. Create car-only network which is handed over to PersonPrepareForSim.
+2026-01-14T10:32:36,190  INFO NetworkImpl:165  node # 1
+2026-01-14T10:32:36,190  INFO NetworkImpl:165  node # 4
+2026-01-14T10:32:36,190  INFO NetworkImpl:165  node # 16
+2026-01-14T10:32:36,190  INFO NetworkImpl:165  node # 64
+2026-01-14T10:32:36,190  INFO NetworkImpl:165  node # 256
+2026-01-14T10:32:36,191  INFO NetworkImpl:165  node # 1024
+2026-01-14T10:32:36,191  INFO NetworkImpl:165  node # 4096
+2026-01-14T10:32:36,193  INFO NetworkImpl:161  link # 1
+2026-01-14T10:32:36,193  INFO NetworkImpl:161  link # 4
+2026-01-14T10:32:36,193  INFO NetworkImpl:161  link # 16
+2026-01-14T10:32:36,194  INFO NetworkImpl:161  link # 64
+2026-01-14T10:32:36,194  INFO NetworkImpl:161  link # 256
+2026-01-14T10:32:36,195  INFO NetworkImpl:161  link # 1024
+2026-01-14T10:32:36,199  INFO NetworkImpl:161  link # 4096
+2026-01-14T10:32:36,212  INFO NetworkImpl:161  link # 16384
+2026-01-14T10:32:36,234  INFO Counter:70 [VehiclesImpl] added vehicle # 1
+2026-01-14T10:32:36,234  INFO Counter:70 [VehiclesImpl] added vehicle # 2
+2026-01-14T10:32:36,234  INFO Counter:70 [VehiclesImpl] added vehicle # 4
+2026-01-14T10:32:36,234  INFO Counter:70 [VehiclesImpl] added vehicle # 8
+2026-01-14T10:32:36,253  INFO SpeedyALTData:51 find dead ends...
+2026-01-14T10:32:36,256  INFO SpeedyALTData:132 calculate landmarks...
+2026-01-14T10:32:36,335  INFO SpeedyALTData:173 calculate min travelcost...
+2026-01-14T10:32:36,353  INFO SpeedyALTData:51 find dead ends...
+2026-01-14T10:32:36,355  INFO SpeedyALTData:132 calculate landmarks...
+2026-01-14T10:32:36,389  INFO SpeedyALTData:173 calculate min travelcost...
+2026-01-14T10:32:36,391  INFO NetworkImpl:165  node # 1
+2026-01-14T10:32:36,391  INFO NetworkImpl:165  node # 4
+2026-01-14T10:32:36,392  INFO NetworkImpl:165  node # 16
+2026-01-14T10:32:36,392  INFO NetworkImpl:165  node # 64
+2026-01-14T10:32:36,392  INFO NetworkImpl:165  node # 256
+2026-01-14T10:32:36,392  INFO NetworkImpl:165  node # 1024
+2026-01-14T10:32:36,392  INFO NetworkImpl:165  node # 4096
+2026-01-14T10:32:36,394  INFO NetworkImpl:161  link # 1
+2026-01-14T10:32:36,394  INFO NetworkImpl:161  link # 4
+2026-01-14T10:32:36,394  INFO NetworkImpl:161  link # 16
+2026-01-14T10:32:36,394  INFO NetworkImpl:161  link # 64
+2026-01-14T10:32:36,394  INFO NetworkImpl:161  link # 256
+2026-01-14T10:32:36,395  INFO NetworkImpl:161  link # 1024
+2026-01-14T10:32:36,397  INFO NetworkImpl:161  link # 4096
+2026-01-14T10:32:36,405  INFO NetworkImpl:161  link # 16384
+2026-01-14T10:32:36,411  WARN RandomizingTimeDistanceTravelDisutilityFactory:113 There will be no routing randomness. The randomization of the travel disutility requires the monetary distance rate to be different than zero. Continuing anyway.
+2026-01-14T10:32:36,411  WARN RandomizingTimeDistanceTravelDisutilityFactory:118 There will be no routing randomness. The randomization of the travel disutility requires the travel time cost rate to be different than zero. Continuing anyway.
+2026-01-14T10:32:36,412  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
+2026-01-14T10:32:36,420  INFO SpeedyALTData:51 find dead ends...
+2026-01-14T10:32:36,421  INFO SpeedyALTData:132 calculate landmarks...
+2026-01-14T10:32:36,468  INFO SpeedyALTData:173 calculate min travelcost...
+2026-01-14T10:32:36,477  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
+2026-01-14T10:32:36,485  INFO NetworkImpl:419 building QuadTree for nodes: xrange(1.3202531,3.3692145); yrange(47.846527200000004,49.8726161)
+2026-01-14T10:32:36,502  INFO NetworkImpl:428 Building QuadTree took 0.019 seconds.
+2026-01-14T10:32:36,507  INFO Counter:70 [PersonPrepareForSim] handled person # 1
+2026-01-14T10:32:36,507  INFO Counter:70 [PersonPrepareForSim] handled person # 2
+2026-01-14T10:32:36,509  INFO Counter:70 [PersonPrepareForSim] handled person # 4
+2026-01-14T10:32:36,512  INFO Counter:70 [PersonPrepareForSim] handled person # 8
+2026-01-14T10:32:36,518  INFO Counter:75 [PersonPrepareForSim] handled person # 10
+2026-01-14T10:32:36,521  INFO AbstractController:136 ###################################################
+2026-01-14T10:32:36,521  INFO AbstractController:137 ### ITERATION 0 BEGINS
+2026-01-14T10:32:36,522  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.analysis.LegTimesControlerListener with priority 0.0
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityEndEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityStartEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityEndEvent
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.ActivityStartEvent
+2026-01-14T10:32:36,522  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.analysis.LegHistogramListener with priority 0.0
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
+2026-01-14T10:32:36,522  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonStuckEvent
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonDepartureEvent
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonArrivalEvent
+2026-01-14T10:32:36,523  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.PersonStuckEvent
+2026-01-14T10:32:36,523  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.analysis.LinkStatsControlerListener with priority 0.0
+2026-01-14T10:32:36,523  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.core.replanning.ReplanningContextImpl with priority 0.0
+2026-01-14T10:32:36,523  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.core.scoring.ScoringFunctionsForPopulation$$Lambda/0x000003c001502178 with priority 0.0
+2026-01-14T10:32:36,536  INFO ControlerListenerManagerImpl:156 calling notifyIterationStarts on org.matsim.core.scoring.ExperiencedPlansServiceImpl$1 with priority 0.0
+2026-01-14T10:32:36,536  INFO ControlerListenerManagerImpl:159 [it.0] all ControlerIterationStartsListeners called.
+2026-01-14T10:32:36,536  INFO ControlerListenerManagerImpl:242 calling notifyBeforeMobsim on org.matsim.core.controler.corelisteners.EventsHandlingImpl with priority 0.0
+2026-01-14T10:32:36,536  INFO EventsManagerImpl:173 resetting Event-Handlers
+2026-01-14T10:32:36,537  INFO EventsManagerImpl:180   org.matsim.core.scoring.ScoringFunctionsForPopulation
+2026-01-14T10:32:36,537  INFO EventsManagerImpl:180   org.matsim.analysis.VolumesAnalyzer
+2026-01-14T10:32:36,537  INFO EventsManagerImpl:180   org.matsim.contrib.bicycle.BicycleScoreEventsCreator
+2026-01-14T10:32:36,537  INFO EventsManagerImpl:180   org.matsim.analysis.LegHistogram
+2026-01-14T10:32:36,537  INFO EventsManagerImpl:180   org.matsim.analysis.CalcLegTimes
+2026-01-14T10:32:36,539  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
+2026-01-14T10:32:36,539  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,539  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.Event
+2026-01-14T10:32:36,539  INFO EventsManagerImpl:139 === Logging of event-handlers skipped ===
+2026-01-14T10:32:36,539  INFO EventsManagerImpl:140 To enable debug output, set an environment variable i.e. export LOG_LEVEL='debug', or set log.setLogLevel(Level.DEBUG) in your run class.
+2026-01-14T10:32:36,539  INFO EventsManagerImpl:210     > org.matsim.api.core.v01.events.Event
+2026-01-14T10:32:36,539  INFO ControlerListenerManagerImpl:242 calling notifyBeforeMobsim on org.matsim.core.controler.corelisteners.PlansDumpingImpl with priority 0.0
+2026-01-14T10:32:36,539  INFO PlansDumpingImpl:77 dumping plans...
+2026-01-14T10:32:36,545  INFO Counter:70 [PopulationWriter] dumped person # 1
+2026-01-14T10:32:36,545  INFO Counter:70 [PopulationWriter] dumped person # 2
+2026-01-14T10:32:36,545  INFO Counter:70 [PopulationWriter] dumped person # 4
+2026-01-14T10:32:36,545  INFO Counter:70 [PopulationWriter] dumped person # 8
+2026-01-14T10:32:36,549  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 1
+2026-01-14T10:32:36,549  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 2
+2026-01-14T10:32:36,550  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 4
+2026-01-14T10:32:36,551  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 8
+2026-01-14T10:32:36,551  INFO Counter:75 [ParallelPopulationWriterV6] dumped person # 10
+2026-01-14T10:32:36,551  INFO PopulationWriter:150 Population written to: output_test/ITERS/it.0/0.plans.xml.gz
+2026-01-14T10:32:36,552  INFO Counter:75 [PopulationWriter] dumped person # 10
+2026-01-14T10:32:36,552  INFO PlansDumpingImpl:94 finished plans dump.
+2026-01-14T10:32:36,552  INFO ControlerListenerManagerImpl:248 calling notifyBeforeMobsim on org.matsim.core.population.VspPlansCleaner with priority 0.0
+2026-01-14T10:32:36,552  INFO ControlerListenerManagerImpl:251 [it.0] all ControlerBeforeMobsimListeners called.
+2026-01-14T10:32:36,552  INFO PrepareForMobsimImpl:86 Network seems to be multimodal. Create car-only network which is handed over to PersonPrepareForSim.
+2026-01-14T10:32:36,552  INFO NetworkImpl:165  node # 1
+2026-01-14T10:32:36,552  INFO NetworkImpl:165  node # 4
+2026-01-14T10:32:36,552  INFO NetworkImpl:165  node # 16
+2026-01-14T10:32:36,552  INFO NetworkImpl:165  node # 64
+2026-01-14T10:32:36,553  INFO NetworkImpl:165  node # 256
+2026-01-14T10:32:36,553  INFO NetworkImpl:165  node # 1024
+2026-01-14T10:32:36,553  INFO NetworkImpl:165  node # 4096
+2026-01-14T10:32:36,555  INFO NetworkImpl:161  link # 1
+2026-01-14T10:32:36,555  INFO NetworkImpl:161  link # 4
+2026-01-14T10:32:36,555  INFO NetworkImpl:161  link # 16
+2026-01-14T10:32:36,555  INFO NetworkImpl:161  link # 64
+2026-01-14T10:32:36,555  INFO NetworkImpl:161  link # 256
+2026-01-14T10:32:36,556  INFO NetworkImpl:161  link # 1024
+2026-01-14T10:32:36,558  INFO NetworkImpl:161  link # 4096
+2026-01-14T10:32:36,567  INFO NetworkImpl:161  link # 16384
+2026-01-14T10:32:36,579  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
+2026-01-14T10:32:36,581  INFO RandomizingTimeDistanceTravelDisutilityFactory:86  sigma: 3.0; resulting normalization: 0.011108996538242306
+2026-01-14T10:32:36,589  INFO Counter:70 [PersonPrepareForSim] handled person # 2
+2026-01-14T10:32:36,589  INFO Counter:70 [PersonPrepareForSim] handled person # 1
+2026-01-14T10:32:36,589  INFO Counter:70 [PersonPrepareForSim] handled person # 4
+2026-01-14T10:32:36,589  INFO Counter:70 [PersonPrepareForSim] handled person # 8
+2026-01-14T10:32:36,589  INFO Counter:75 [PersonPrepareForSim] handled person # 10
+2026-01-14T10:32:36,629  INFO MobsimListenerManager:50 calling addQueueSimulationListener
+2026-01-14T10:32:36,629  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimListener
+2026-01-14T10:32:36,629  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimAfterSimStepListener
+2026-01-14T10:32:36,630  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimBeforeCleanupListener
+2026-01-14T10:32:36,630  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.vis.snapshotwriters.SnapshotWriterManager
+2026-01-14T10:32:36,630  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimInitializedListener
+2026-01-14T10:32:36,633  INFO QSimProvider:131 Added MobsimEngine class org.matsim.core.mobsim.qsim.ActivityEngineDefaultImpl
+2026-01-14T10:32:36,634  INFO QSimProvider:137 Added Activityhandler class org.matsim.core.mobsim.qsim.ActivityEngineDefaultImpl
+2026-01-14T10:32:36,693  INFO QSimProvider:131 Added MobsimEngine class org.matsim.core.mobsim.qsim.qnetsimengine.QNetsimEngineWithThreadpool
+2026-01-14T10:32:36,693  INFO QSimProvider:143 Added DepartureHandler class org.matsim.core.mobsim.qsim.qnetsimengine.NetworkModeDepartureHandlerDefaultImpl
+2026-01-14T10:32:36,694  INFO QSimProvider:131 Added MobsimEngine class org.matsim.core.mobsim.qsim.DefaultTeleportationEngine
+2026-01-14T10:32:36,694  INFO QSimProvider:143 Added DepartureHandler class org.matsim.core.mobsim.qsim.DefaultTeleportationEngine
+2026-01-14T10:32:36,694  INFO QSimProvider:149 Added AgentSource class org.matsim.core.mobsim.qsim.agents.PopulationAgentSource
+2026-01-14T10:32:36,694  INFO MobsimListenerManager:50 calling addQueueSimulationListener
+2026-01-14T10:32:36,694  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimBeforeSimStepListener
+2026-01-14T10:32:36,694  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.framework.listeners.MobsimListener
+2026-01-14T10:32:36,694  INFO MobsimListenerManager:54   assigned class org.matsim.core.mobsim.framework.listeners.MobsimListener to interface org.matsim.core.mobsim.qsim.messagequeueengine.MessageQueueEngine
+2026-01-14T10:32:36,694  INFO QSimProvider:155 Added MobsimListener class org.matsim.core.mobsim.qsim.messagequeueengine.MessageQueueEngine
+2026-01-14T10:32:36,696  INFO PopulationUtils:1292 adding scenario element for allpersons container
+2026-01-14T10:32:36,696  INFO PopulationImpl:111  person # 1
+2026-01-14T10:32:36,697  INFO PopulationImpl:111  person # 4
+2026-01-14T10:32:36,697  INFO VehicleUtils:431 adding scenario element for allvehicles container
+2026-01-14T10:32:36,697  INFO Counter:70 [VehiclesImpl] added vehicle # 1
+2026-01-14T10:32:36,697  INFO Counter:70 [VehiclesImpl] added vehicle # 2
+2026-01-14T10:32:36,697  INFO Counter:70 [VehiclesImpl] added vehicle # 4
+2026-01-14T10:32:36,697  INFO Counter:70 [VehiclesImpl] added vehicle # 8
+2026-01-14T10:32:36,712  INFO AbstractQNetsimEngine:418 Assigned 13382 nodes and 29640 links to QSimEngineRunner #0
+2026-01-14T10:32:36,713  INFO EventsManagerImpl:116  event # 1
+2026-01-14T10:32:36,714  INFO EventsManagerImpl:116  event # 4
+2026-01-14T10:32:36,714  INFO EventsManagerImpl:116  event # 16
+2026-01-14T10:32:36,715  INFO AbstractQNetsimEngine:356 SIMULATION (QNetsimEngine) AT 09:00:00 : #links=0 #nodes=0
+2026-01-14T10:32:36,718  INFO EventsManagerImpl:116  event # 64
+2026-01-14T10:32:36,730  INFO QSim:552 SIMULATION (NEW QSim) AT 09:00:00 : #Veh=10 lost=0 simT=0.0s realT=0s; (s/r): 0.0
+2026-01-14T10:32:36,739  INFO EventsManagerImpl:116  event # 256
+2026-01-14T10:32:36,757  INFO EventsManagerImpl:116  event # 1024
+2026-01-14T10:32:36,809  INFO Gbl:196 Thread performance: Thread=class org.matsim.core.events.SimStepParallelEventsManagerImpl$ProcessEventsRunnable0  cpu-time=0.031952sec
+2026-01-14T10:32:36,809  INFO AbstractController$9:237 ### ITERATION 0 fires after mobsim event
+2026-01-14T10:32:36,809  INFO ControlerListenerManagerImpl:269 calling notifyAfterMobsim on org.matsim.analysis.LegTimesControlerListener with priority 0.0
+2026-01-14T10:32:36,811  INFO LegTimesControlerListener:73 [0] average leg duration is: 179 seconds = 00:02:59
+2026-01-14T10:32:36,811  INFO ControlerListenerManagerImpl:269 calling notifyAfterMobsim on org.matsim.core.events.MobsimScopeEventHandling with priority 0.0
+2026-01-14T10:32:36,811  INFO ControlerListenerManagerImpl:269 calling notifyAfterMobsim on org.matsim.core.scoring.EventsToActivities$1 with priority 0.0
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:271 The first and the last activity do not have the same type. 
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:272 Will score the first activity from midnight to its end, and the last activity from its start to midnight.
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:273 Because of the nonlinear function, this is not the same as scoring from start to end.
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:274 first activity: act [type=origin][coord=[x=2.3371219 | y=48.862117500000004]][linkId=link_20287][startTime=undefined][endTime=09:00:00][duration=undefined][facilityId=null]
+2026-01-14T10:32:36,812  WARN CharyparNagelActivityScoring:275 last activity: act [type=destination][coord=[x=2.3299557 | y=48.861031600000004]][linkId=link_29641][startTime=09:03:21][endTime=undefined][duration=undefined][facilityId=null]
+2026-01-14T10:32:36,812  WARN CharyparNagelActivityScoring:276 This may also happen when plans are not completed when the simulation ends.
+2026-01-14T10:32:36,812  WARN CharyparNagelActivityScoring:278 Additional warnings of this type are suppressed.
+2026-01-14T10:32:36,812  INFO ControlerListenerManagerImpl:272 [it.0] all ControlerAfterMobsimListeners called.
+2026-01-14T10:32:36,812  INFO AbstractController$4:162 ### ITERATION 0 fires scoring event
+2026-01-14T10:32:36,812  INFO ControlerListenerManagerImpl:197 calling notifyScoring on org.matsim.core.scoring.PlansScoringImpl with priority 0.0
+2026-01-14T10:32:36,813  INFO NewScoreAssignerImpl:60 it: 0 msaStart: null
+2026-01-14T10:32:36,813  INFO ControlerListenerManagerImpl:209 [it.0] all ControlerScoringListeners called.
+2026-01-14T10:32:36,813  INFO AbstractController$5:170 ### ITERATION 0 fires iteration end event
+2026-01-14T10:32:36,813  INFO ControlerListenerManagerImpl:172 calling notifyIterationEnds on org.matsim.core.controler.corelisteners.EventsHandlingImpl with priority 0.0
+2026-01-14T10:32:36,814  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.core.events.algorithms.EventWriterXML
+2026-01-14T10:32:36,814  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.core.events.algorithms.EventWriterXML
+2026-01-14T10:32:36,814  INFO ControlerListenerManagerImpl:172 calling notifyIterationEnds on org.matsim.core.scoring.PlansScoringImpl with priority 0.0
+2026-01-14T10:32:36,814  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.counts.CountsControlerListener with priority 0.0
+2026-01-14T10:32:36,814  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.ModeChoiceCoverageControlerListener with priority 0.0
+2026-01-14T10:32:36,815  INFO ModeChoiceCoverageControlerListener:144 -- mode choice coverage (1x) of mode bike = 1.0
+2026-01-14T10:32:36,815  INFO ModeChoiceCoverageControlerListener:144 -- mode choice coverage (5x) of mode bike = 0.0
+2026-01-14T10:32:36,815  INFO ModeChoiceCoverageControlerListener:144 -- mode choice coverage (10x) of mode bike = 0.0
+2026-01-14T10:32:36,816  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.ModeStatsControlerListener with priority 0.0
+2026-01-14T10:32:36,816  INFO ModeStatsControlerListener:133 Mode shares over all 10.0 trips found. MainModeIdentifier: class org.matsim.core.router.DefaultAnalysisMainModeIdentifier
+2026-01-14T10:32:36,816  INFO ModeStatsControlerListener:140 -- mode share of mode bike = 1.0
+2026-01-14T10:32:36,817  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.ScoreStatsControlerListener with priority 0.0
+2026-01-14T10:32:36,817  INFO ScoreStatsControlerListener:154 -- avg. score of the executed plan of each agent: 137.575893700598
+2026-01-14T10:32:36,817  INFO ScoreStatsControlerListener:155 -- avg. score of the worst plan of each agent: 137.575893700598
+2026-01-14T10:32:36,817  INFO ScoreStatsControlerListener:156 -- avg. of the avg. plan score per agent: 137.575893700598
+2026-01-14T10:32:36,818  INFO ScoreStatsControlerListener:157 -- avg. score of the best plan of each agent: 137.575893700598
+2026-01-14T10:32:36,820  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.IterationTravelStatsControlerListener with priority 0.0
+2026-01-14T10:32:36,823  INFO TravelDistanceStats:115 -- average leg distance per plan (executed plans only): 678.4810893365382 meters
+2026-01-14T10:32:36,823  INFO TravelDistanceStats:116 average leg distance per Person (executed plans only): 2035.4432680096147 meters (statistic on all 30 legs which have a finite distance)
+2026-01-14T10:32:36,823  INFO TravelDistanceStats:117 -- average trip distance per plan (executed plans only): 2035.4432680096147 meters
+2026-01-14T10:32:36,823  INFO TravelDistanceStats:118 average trip distance per Person (executed plans only): 2035.4432680096147 meters (statistic on all 10 trips which have a finite distance)
+2026-01-14T10:32:36,823  INFO TravelDistanceStats:119 (TravelDistanceStats takes an average over all legs where the simulation reports travelled (network) distances
+2026-01-14T10:32:36,823  INFO TravelDistanceStats:120 (and teleported legs whose route contains a distance.)
+2026-01-14T10:32:36,844  INFO ActivityWriter:39 Writing all Activities to activitiescsv
+2026-01-14T10:32:36,847  INFO ActivityWriter:59 ...done
+2026-01-14T10:32:36,847  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.LegTimesControlerListener with priority 0.0
+2026-01-14T10:32:36,847  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.analysis.CalcLegTimes
+2026-01-14T10:32:36,847  INFO EventsManagerImpl:164 removing Event-Handler: org.matsim.analysis.CalcLegTimes
+2026-01-14T10:32:36,847  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.LegHistogramListener with priority 0.0
+2026-01-14T10:32:36,857  INFO LegHistogramListener:78 number of legs:	60	100%
+2026-01-14T10:32:36,858  INFO LegHistogramListener:85 number of bike legs:	20	33.333333333333336%
+2026-01-14T10:32:36,858  INFO LegHistogramListener:85 number of walk legs:	40	66.66666666666667%
+2026-01-14T10:32:37,404  INFO ControlerListenerManagerImpl:180 calling notifyIterationEnds on org.matsim.analysis.LinkStatsControlerListener with priority 0.0
+2026-01-14T10:32:37,404  INFO ControlerListenerManagerImpl:184 [it.0] all ControlerIterationEndsListeners called.
+2026-01-14T10:32:37,452  INFO AbstractController:184 ### ITERATION 0 ENDS
+2026-01-14T10:32:37,452  INFO AbstractController:185 ###################################################
+2026-01-14T10:32:37,452  INFO MatsimRuntimeModifications:80 S H U T D O W N   ---   start shutdown.
+2026-01-14T10:32:37,452  INFO ControlerListenerManagerImpl:128 calling notifyShutdown on org.matsim.core.controler.corelisteners.EventsHandlingImpl with priority 0.0
+2026-01-14T10:32:37,452  INFO ControlerListenerManagerImpl:128 calling notifyShutdown on org.matsim.core.controler.corelisteners.DumpDataAtEndImpl with priority 0.0
+2026-01-14T10:32:37,453  INFO Counter:70 [PopulationWriter] dumped person # 1
+2026-01-14T10:32:37,453  INFO Counter:70 [PopulationWriter] dumped person # 2
+2026-01-14T10:32:37,453  INFO Counter:70 [PopulationWriter] dumped person # 4
+2026-01-14T10:32:37,453  INFO Counter:70 [PopulationWriter] dumped person # 8
+2026-01-14T10:32:37,454  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 1
+2026-01-14T10:32:37,454  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 2
+2026-01-14T10:32:37,454  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 4
+2026-01-14T10:32:37,454  INFO Counter:70 [ParallelPopulationWriterV6] dumped person # 8
+2026-01-14T10:32:37,454  INFO Counter:75 [ParallelPopulationWriterV6] dumped person # 10
+2026-01-14T10:32:37,454  INFO PopulationWriter:150 Population written to: output_test/output_plans.xml.gz
+2026-01-14T10:32:37,455  INFO Counter:75 [PopulationWriter] dumped person # 10
+2026-01-14T10:32:37,455  INFO NetworkWriter:70 Writing network to file: output_test/output_network.xml.gz...
+2026-01-14T10:32:37,598  INFO NetworkWriter:73 done.
+2026-01-14T10:32:37,600  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,601  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,602  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,603  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,604  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,604  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,605  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,605  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,605  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,606  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,606  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,607  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,607  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,607  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,608  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,609  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,609  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,610  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,610  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,612  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,612  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,613  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,613  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,614  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,614  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,614  INFO Config:461 setting context to [file:/Users/tmetsasi/Desktop/geovelo/]
+2026-01-14T10:32:37,616  INFO MatsimVehicleWriter:49 about to write vehicles to: output_test/output_vehicles.xml.gz
+2026-01-14T10:32:37,616  INFO VehicleWriterV2:64 about to write vehicles to: output_test/output_vehicles.xml.gz
+2026-01-14T10:32:37,617  INFO MatsimVehicleWriter:49 about to write vehicles to: output_test/output_allVehicles.xml.gz
+2026-01-14T10:32:37,618  INFO VehicleWriterV2:64 about to write vehicles to: output_test/output_allVehicles.xml.gz
+2026-01-14T10:32:37,618  INFO HouseholdsWriterV10:66 about to write  households to: output_test/output_households.xml.gz
+2026-01-14T10:32:37,618  INFO Counter:75 [HouseholdsWriter] wrote household # 0
+2026-01-14T10:32:37,619  INFO CountsWriterV2:45 Write Counts to output_test/output_counts.xml.gz
+2026-01-14T10:32:37,621  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.ModeChoiceCoverageControlerListener with priority 0.0
+2026-01-14T10:32:37,621  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.ScoreStatsControlerListener with priority 0.0
+2026-01-14T10:32:37,621  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.IterationTravelStatsControlerListener with priority 0.0
+2026-01-14T10:32:37,621  INFO PersonWriter:36 Writing all Persons to personscsv
+2026-01-14T10:32:37,622  INFO PersonWriter:54 ...done
+2026-01-14T10:32:37,622  INFO ControlerListenerManagerImpl:135 calling notifyShutdown on org.matsim.analysis.LinkStatsControlerListener with priority 0.0
+2026-01-14T10:32:37,830  INFO ControlerListenerManagerImpl:138 all ControlerShutdownListeners called.
+2026-01-14T10:32:37,830  INFO MatsimRuntimeModifications:103 S H U T D O W N   ---   shutdown completed.
+2026-01-14T10:32:37,830  INFO OutputDirectoryLogging:173 closing the logfile, i.e. messages sent to the logger after this message are not written to the logfile.

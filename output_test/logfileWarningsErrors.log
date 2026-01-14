@@ -1,11 +1,11 @@
-2026-01-13T18:16:12,593  WARN BicycleModule$ConsistencyCheck:92 There is no vehicle type 'bicycle' specified in the vehicle types. Can't check the consistency of the maximum velocity in the bicycle vehicle type and the bicycle config group. Should at least be approximately the same and randomization should be enabled.
-2026-01-13T18:16:12,593  WARN BicycleModule$ConsistencyCheck:108 bicycle not specified as main mode.
-2026-01-13T18:16:12,849  WARN RandomizingTimeDistanceTravelDisutilityFactory:113 There will be no routing randomness. The randomization of the travel disutility requires the monetary distance rate to be different than zero. Continuing anyway.
-2026-01-13T18:16:12,849  WARN RandomizingTimeDistanceTravelDisutilityFactory:118 There will be no routing randomness. The randomization of the travel disutility requires the travel time cost rate to be different than zero. Continuing anyway.
-2026-01-13T18:16:13,246  WARN CharyparNagelActivityScoring:271 The first and the last activity do not have the same type. 
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:272 Will score the first activity from midnight to its end, and the last activity from its start to midnight.
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:273 Because of the nonlinear function, this is not the same as scoring from start to end.
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:274 first activity: act [type=origin][coord=[x=2.3371219 | y=48.862117500000004]][linkId=link_20287][startTime=undefined][endTime=09:00:00][duration=undefined][facilityId=null]
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:275 last activity: act [type=destination][coord=[x=2.3299557 | y=48.861031600000004]][linkId=link_29641][startTime=09:03:21][endTime=undefined][duration=undefined][facilityId=null]
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:276 This may also happen when plans are not completed when the simulation ends.
-2026-01-13T18:16:13,247  WARN CharyparNagelActivityScoring:278 Additional warnings of this type are suppressed.
+2026-01-14T10:32:36,179  WARN BicycleModule$ConsistencyCheck:92 There is no vehicle type 'bicycle' specified in the vehicle types. Can't check the consistency of the maximum velocity in the bicycle vehicle type and the bicycle config group. Should at least be approximately the same and randomization should be enabled.
+2026-01-14T10:32:36,179  WARN BicycleModule$ConsistencyCheck:108 bicycle not specified as main mode.
+2026-01-14T10:32:36,411  WARN RandomizingTimeDistanceTravelDisutilityFactory:113 There will be no routing randomness. The randomization of the travel disutility requires the monetary distance rate to be different than zero. Continuing anyway.
+2026-01-14T10:32:36,411  WARN RandomizingTimeDistanceTravelDisutilityFactory:118 There will be no routing randomness. The randomization of the travel disutility requires the travel time cost rate to be different than zero. Continuing anyway.
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:271 The first and the last activity do not have the same type. 
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:272 Will score the first activity from midnight to its end, and the last activity from its start to midnight.
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:273 Because of the nonlinear function, this is not the same as scoring from start to end.
+2026-01-14T10:32:36,811  WARN CharyparNagelActivityScoring:274 first activity: act [type=origin][coord=[x=2.3371219 | y=48.862117500000004]][linkId=link_20287][startTime=undefined][endTime=09:00:00][duration=undefined][facilityId=null]
+2026-01-14T10:32:36,812  WARN CharyparNagelActivityScoring:275 last activity: act [type=destination][coord=[x=2.3299557 | y=48.861031600000004]][linkId=link_29641][startTime=09:03:21][endTime=undefined][duration=undefined][facilityId=null]
+2026-01-14T10:32:36,812  WARN CharyparNagelActivityScoring:276 This may also happen when plans are not completed when the simulation ends.
+2026-01-14T10:32:36,812  WARN CharyparNagelActivityScoring:278 Additional warnings of this type are suppressed.
