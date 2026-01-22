@@ -16,8 +16,12 @@ ROOT = Path(__file__).resolve().parent
 MATSIM_TEST_EVENTS = ROOT / "output_test" / "ITERS" / "it.0" / "0.events.xml.gz"
 SECTION_GRAPH = ROOT / "SectionGraphParis.csv"
 
-# Target arrondissements
-TARGET_ARR = {"1er Arrondissement", "2e Arrondissement", "3e Arrondissement", "4e Arrondissement"}
+# Target arrondissements (1-12 for extended network)
+TARGET_ARR = {
+    "1er Arrondissement", "2e Arrondissement", "3e Arrondissement", "4e Arrondissement",
+    "5e Arrondissement", "6e Arrondissement", "7e Arrondissement", "8e Arrondissement",
+    "9e Arrondissement", "10e Arrondissement", "11e Arrondissement", "12e Arrondissement"
+}
 
 def parse_linestring(geom_str):
     """Parse LINESTRING geometry to list of [lat, lon] tuples for Folium."""
@@ -191,7 +195,7 @@ def create_test_routes_map(test_routes_data):
         # Load network XML to get link coordinates
         try:
             import xml.etree.ElementTree as ET_net
-            network_tree = ET_net.parse(ROOT / "network_sectiongraph_connected.xml")
+            network_tree = ET_net.parse(ROOT / "network_sectiongraph_extended.xml")
             network_root = network_tree.getroot()
             
             # Build link -> from/to node IDs mapping
@@ -336,7 +340,7 @@ def main():
         if MATSIM_TEST_EVENTS.exists():
             try:
                 print("Loading test routes from events file...")
-                test_routes_data = extract_agent_routes(MATSIM_TEST_EVENTS, ROOT / "network_sectiongraph_connected.xml")
+                test_routes_data = extract_agent_routes(MATSIM_TEST_EVENTS, ROOT / "network_sectiongraph_extended.xml")
                 if test_routes_data and len(test_routes_data[0]) > 0:
                     print(f"Loaded routes for {len(test_routes_data[0])} agents")
                 else:
@@ -480,16 +484,6 @@ def main():
         
         # Verify file was created
         if output_file.exists() and output_file.stat().st_size > 0:
-            # Open in browser
-            file_url = f"file://{output_file.resolve()}"
-            print(f"Opening map in browser: {file_url}")
-            try:
-                webbrowser.open(file_url)
-                print("\nMap opened in browser!")
-            except Exception as e:
-                print(f"\nCould not open browser automatically: {e}")
-                print(f"Please open manually: {output_file.resolve()}")
-            
             print("Test routes are shown with different dark colors for each agent.")
             print("Lines are thicker (weight=8) and adjust based on zoom level (6-14).")
             print("Overlapping routes are offset to show side-by-side (3m per agent).")

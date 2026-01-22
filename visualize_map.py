@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Interactive map visualization comparing MATSim simulation and Geovelo data.
-Opens in browser with two layers: MATSim agents and Geovelo reference.
+Interactive map visualization showing Geovelo data and section components.
+Shows Geovelo reference data, all sections, and section connectivity components.
 """
 import pandas as pd
 import folium
@@ -18,11 +18,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 
 # Input files
-MATSIM_LINKS = ROOT / "output" / "output_links.csv.gz"
-MATSIM_EVENTS = ROOT / "output" / "ITERS" / "it.0" / "0.events.xml.gz"
 SECTION_STATS = ROOT / "SectionStatsParis2024Monthly.csv"
 SECTION_GRAPH = ROOT / "SectionGraphParis.csv"
-SECTION_MAPPING = ROOT / "network_sectiongraph_connected_section_mapping.csv"
 
 # Target arrondissements
 TARGET_ARR = {"1er Arrondissement", "2e Arrondissement", "3e Arrondissement", "4e Arrondissement"}
@@ -164,103 +161,6 @@ def parse_linestring(geom_str):
                 continue
     return coords
 
-def count_trips_from_events(events_file, monthly=False):
-    """Count actual trips from MATSim events file."""
-    if not events_file.exists():
-        return 0
-    trips = 0
-    try:
-        with gzip.open(events_file, 'rb') as f:
-            for event, elem in ET.iterparse(f, events=('end',)):
-                if elem.tag == 'event' and elem.get('type') == 'departure':
-                    if elem.get('legMode') == 'bike':
-                        trips += 1
-                elem.clear()
-    except Exception:
-        return 0
-    if monthly:
-        trips = trips * 30
-    return trips
-
-def load_matsim_data():
-    """Load MATSim link volumes, convert to trip volumes, and map to sections.
-    Returns all sections in target arrondissements with volume data (0 if no data)."""
-    print("Loading MATSim data...")
-    
-    # Load section graph for geometry and filtering
-    section_graph = pd.read_csv(SECTION_GRAPH)
-    arr_col = 'arrondissement' if 'arrondissement' in section_graph.columns else 'city_name'
-    
-    # Filter to target arrondissements - TÄMÄ ON NYT PERUSTA, EI VÄLIVAIHE
-    filtered_sections = section_graph[section_graph[arr_col].isin(TARGET_ARR)].copy()
-    filtered_sections['id'] = filtered_sections['id'].astype(str)
-    keep_section_ids = set(filtered_sections['id'].astype(str))
-    
-    # Load MATSim link volumes (uses comma separator)
-    matsim = pd.read_csv(MATSIM_LINKS, sep=',')
-    # Find volume column (same logic as metrics_dashboard.py)
-    vol_col = next((c for c in ["vol_bike", "vol", "volume", "count"] if c in matsim.columns), None)
-    if vol_col is None:
-        raise RuntimeError(f"No volume column in {MATSIM_LINKS}")
-    matsim = matsim.rename(columns={vol_col: 'volume'})
-    # Ensure volume is numeric
-    matsim['volume'] = pd.to_numeric(matsim['volume'], errors='coerce').fillna(0.0)
-    
-    # Get actual trips count from events file (same as dashboard)
-    trips_per_day = count_trips_from_events(MATSIM_EVENTS, monthly=False)
-    trips_per_month = count_trips_from_events(MATSIM_EVENTS, monthly=True)
-    
-    # Calculate average links per trip (from total link volumes / actual trips)
-    total_link_volumes = matsim['volume'].sum()
-    avg_links_per_trip = total_link_volumes / trips_per_day if trips_per_day > 0 else 43.6
-    
-    print(f"  Actual trips (daily): {trips_per_day:,}")
-    print(f"  Actual trips (monthly): {trips_per_month:,}")
-    print(f"  Average links per trip: {avg_links_per_trip:.2f}")
-    
-    # Load mapping
-    mapping = pd.read_csv(SECTION_MAPPING)
-    mapping = mapping.rename(columns={'link_id': 'link', 'section_id': 'section_id'})
-    mapping['section_id'] = mapping['section_id'].astype(str)
-    
-    # Get list of sections that are in the network (from mapping)
-    sections_in_network = set(mapping['section_id'].astype(str))
-    
-    # Filter sections to only include those that are in the network
-    filtered_sections_in_network = filtered_sections[
-        filtered_sections['id'].astype(str).isin(sections_in_network)
-    ].copy()
-    
-    # Merge and aggregate by section (link volumes)
-    matsim_with_sections = matsim.merge(mapping, on='link', how='inner')
-    matsim_per_section = matsim_with_sections.groupby('section_id')['volume'].sum().reset_index()
-    matsim_per_section['section_id'] = matsim_per_section['section_id'].astype(str)
-    
-    # Convert link volumes to trip volumes (divide by average links per trip)
-    # Then convert daily to monthly (multiply by 30)
-    matsim_per_section['volume'] = (matsim_per_section['volume'] / avg_links_per_trip) * 30.0
-    
-    # Scale volumes so that total matches actual trips from events file
-    # This ensures fair comparison with Geovelo (which shows actual total trips)
-    aggregated_total = matsim_per_section['volume'].sum()
-    if aggregated_total > 0 and trips_per_month > 0:
-        scale_factor = trips_per_month / aggregated_total
-        matsim_per_section['volume'] = matsim_per_section['volume'] * scale_factor
-        print(f"  Scaled section volumes by factor {scale_factor:.4f} to match actual trips ({trips_per_month:,})")
-    
-    # Merge with sections that are in the network (only these should be shown)
-    matsim_with_geom = filtered_sections_in_network[['id', 'geometry']].merge(
-        matsim_per_section[['section_id', 'volume']], 
-        left_on='id', 
-        right_on='section_id', 
-        how='left'  # Keep all sections in network, fill missing volumes with 0
-    )
-    
-    # Fill missing volumes with 0 (sections in network but with no traffic)
-    matsim_with_geom['volume'] = matsim_with_geom['volume'].fillna(0)
-    
-    return matsim_with_geom.rename(columns={'id': 'section_id'})
-
 def load_geovelo_data():
     """Load Geovelo data and filter to target arrondissements.
     Returns all sections in target arrondissements with volume data (0 if no data)."""
@@ -298,7 +198,7 @@ def load_geovelo_data():
     
     return geovelo_with_geom.rename(columns={'freq_sum': 'volume'})
 
-def create_map(matsim_data, geovelo_data, section_graph):
+def create_map(geovelo_data, section_graph):
     """Create interactive map with both datasets."""
     print("Creating map...")
     
@@ -335,42 +235,9 @@ def create_map(matsim_data, geovelo_data, section_graph):
     )
     
     # Create feature groups for layers
-    matsim_layer = folium.FeatureGroup(name='MATSim Agents Simulation', show=True)
     geovelo_layer = folium.FeatureGroup(name='Geovelo Reference', show=True)
     sections_layer = folium.FeatureGroup(name='All Sections (1-4)', show=False)
     connected_components_layer = folium.FeatureGroup(name='Section Components (OSM-based)', show=False)
-    largest_component_geovelo_layer = folium.FeatureGroup(name='Largest Component + Geovelo', show=False)
-    
-    # Add MATSim data - kaikki sectionit vihreällä väriskaalalla (sama kuin Geovelo)
-    print("Adding MATSim data to map...")
-    matsim_count = 0
-    total_matsim = len(matsim_data)
-    
-    # Laske maksimivolyymi väriskaalaa varten
-    max_volume = matsim_data['volume'].max() if not matsim_data.empty else 1
-    
-    for idx, row in matsim_data.iterrows():
-        if idx % 1000 == 0:
-            print(f"  Processing MATSim: {idx}/{total_matsim} ({idx/total_matsim*100:.1f}%)")
-        
-        volume = row['volume']
-        geom = row['geometry']
-        coords = parse_linestring(geom)
-        if coords and len(coords) >= 2:
-            # Vihreä väriskaala: tummempi = enemmän liikennettä, vaaleampi = vähemmän
-            # Punainen kun ei liikennettä
-            color = get_green_color_for_volume(volume, max_volume)
-            
-            folium.PolyLine(
-                locations=coords,
-                color=color,
-                weight=3,  # Sama paksuus kaikille
-                opacity=1.0,  # Ei transparencyä
-                popup=folium.Popup(f"Section {row['section_id']}<br>MATSim Volume: {volume:.0f}", max_width=200)
-            ).add_to(matsim_layer)
-            matsim_count += 1
-    
-    print(f"Added {matsim_count} MATSim sections (all sections with green color scale)")
     
     # Add Geovelo data - kaikki sectionit vihreällä väriskaalalla
     print("Adding Geovelo data to map...")
@@ -525,80 +392,10 @@ def create_map(matsim_data, geovelo_data, section_graph):
         print(f"Added {largest_added} sections to largest component layer")
     
     # Add layers to map
-    matsim_layer.add_to(m)
     geovelo_layer.add_to(m)
     sections_layer.add_to(m)
     connected_components_layer.add_to(m)
     largest_component_layer.add_to(m)
-    
-    # Add largest component + Geovelo layer
-    # Shows only sections from largest component, colored by Geovelo volume
-    print("Adding largest component + Geovelo layer...")
-    component_data = analyze_section_components(section_graph_filtered)
-    sorted_components = sorted(
-        component_data['components'].items(), 
-        key=lambda x: len(x[1]), 
-        reverse=True
-    )
-    
-    if sorted_components:
-        largest_component_id, largest_section_ids = sorted_components[0]
-        largest_section_ids_set = set(str(sid) for sid in largest_section_ids)
-        
-        # Get all sections from largest component (from section_graph, not just those with Geovelo data)
-        # Then merge with Geovelo data to get volumes
-        largest_component_sections = section_graph_filtered[
-            section_graph_filtered['id'].astype(str).isin(largest_section_ids_set)
-        ].copy()
-        
-        # Ensure both are strings for merging
-        largest_component_sections['id'] = largest_component_sections['id'].astype(str)
-        geovelo_data_for_merge = geovelo_data[['section_id', 'volume']].copy()
-        geovelo_data_for_merge['section_id'] = geovelo_data_for_merge['section_id'].astype(str)
-        
-        # Merge with Geovelo data to get volumes
-        largest_with_geovelo = largest_component_sections[['id', 'geometry']].merge(
-            geovelo_data_for_merge,
-            left_on='id',
-            right_on='section_id',
-            how='left'
-        )
-        
-        # Fill missing volumes with 0 (sections in largest component but no Geovelo data)
-        largest_with_geovelo['volume'] = largest_with_geovelo['volume'].fillna(0)
-        
-        # Calculate max volume for color scale (only from sections with volume > 0)
-        volumes_positive = largest_with_geovelo[largest_with_geovelo['volume'] > 0]['volume']
-        max_geovelo_volume = volumes_positive.max() if not volumes_positive.empty else 1
-        
-        largest_geovelo_count = 0
-        for idx, row in largest_with_geovelo.iterrows():
-            volume = row['volume']
-            section_id = str(row['id'])
-            geom = row['geometry']
-            coords = parse_linestring(geom)
-            
-            if coords and len(coords) >= 2:
-                # Green for sections with traffic, red for zero traffic
-                if volume > 0:
-                    color = get_green_color_for_volume(volume, max_geovelo_volume)
-                else:
-                    color = '#FF0000'  # Red for zero traffic
-                
-                folium.PolyLine(
-                    locations=coords,
-                    color=color,
-                    weight=3,
-                    opacity=1.0,
-                    popup=folium.Popup(f"Section {section_id}<br>Largest Component<br>Geovelo Volume: {volume:.0f}", max_width=200)
-                ).add_to(largest_component_geovelo_layer)
-                largest_geovelo_count += 1
-        
-        print(f"Added {largest_geovelo_count} sections to largest component + Geovelo layer")
-        print(f"  Sections with traffic (green): {len(largest_with_geovelo[largest_with_geovelo['volume'] > 0])}")
-        print(f"  Sections without traffic (red): {len(largest_with_geovelo[largest_with_geovelo['volume'] == 0])}")
-    
-    largest_component_geovelo_layer.add_to(m)
     
     # Add layer control
     folium.LayerControl().add_to(m)
@@ -612,13 +409,6 @@ def main():
         print("=" * 60)
         
         # Load data
-        matsim_data = load_matsim_data()
-        print(f"MATSim data loaded: {len(matsim_data)} sections")
-        
-        # Calculate total trips for comparison
-        matsim_total_trips = matsim_data['volume'].sum()
-        print(f"MATSim total trips (sum of sections): {matsim_total_trips:,.0f}")
-        
         geovelo_data = load_geovelo_data()
         print(f"Geovelo data loaded: {len(geovelo_data)} sections")
         geovelo_total_trips = geovelo_data['volume'].sum()
@@ -628,7 +418,7 @@ def main():
         print(f"Section graph loaded: {len(section_graph)} sections")
         
         # Create map
-        m = create_map(matsim_data, geovelo_data, section_graph)
+        m = create_map(geovelo_data, section_graph)
         
         # Save to temporary file and open
         print("\nSaving map...")
@@ -692,17 +482,7 @@ def main():
         
         # Verify file was created
         if output_file.exists() and output_file.stat().st_size > 0:
-            # Open in browser
-            file_url = f"file://{output_file.resolve()}"
-            print(f"Opening map in browser: {file_url}")
-            try:
-                webbrowser.open(file_url)
-                print("\nMap opened in browser!")
-            except Exception as e:
-                print(f"\nCould not open browser automatically: {e}")
-                print(f"Please open manually: {output_file.resolve()}")
-            
-            print("You can toggle between MATSim and Geovelo layers using the layer control.")
+            print("Map created successfully. Use the layer control to toggle between different views.")
         else:
             print(f"ERROR: Map file was not created properly!")
             print(f"File exists: {output_file.exists()}")

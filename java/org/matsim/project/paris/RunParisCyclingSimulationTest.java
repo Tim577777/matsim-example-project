@@ -53,9 +53,9 @@ public class RunParisCyclingSimulationTest {
 		// Ensure bike mode is allowed on all links
 		ensureBikeModeOnAllLinks(scenario.getNetwork());
 
-		// Generate test population with long trips
-		ParisPopulationGeneratorTest generator = new ParisPopulationGeneratorTest(42, ParisPopulationGeneratorTest.OdMode.RANDOM_BOX);
-		System.out.println("Generating " + NUM_AGENTS + " test cyclists with long trips...");
+		// Generate test population using OSM_WEIGHTED mode (same as 20k model)
+		ParisPopulationGeneratorTest generator = new ParisPopulationGeneratorTest(42, ParisPopulationGeneratorTest.OdMode.OSM_WEIGHTED);
+		System.out.println("Generating " + NUM_AGENTS + " test cyclists using OSM_WEIGHTED OD generation...");
 		var population = generator.generateRandomODPopulationInMemory(scenario.getNetwork(), NUM_AGENTS);
 		
 		// Replace scenario population with generated one
@@ -74,7 +74,7 @@ public class RunParisCyclingSimulationTest {
 	}
 
 	private static Config loadConfig(String[] args) {
-		Config config = ConfigUtils.loadConfig("config.xml");
+		Config config = ConfigUtils.loadConfig("config_extended.xml");
 		return config;
 	}
 

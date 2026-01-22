@@ -1,5 +1,35 @@
 # Paris Cycling Simulation - MATSim vs Geovelo Comparison
 
+## Quick Start
+
+**To run everything (networks, simulations, visualizations):**
+
+```bash
+./open_all_visualizations.sh
+```
+(It takes about 30 mins to run this command, but it should start where it was left in case it stops) 
+
+This single command will:
+1. Check and install Python dependencies (if needed)
+2. Generate networks (base and extended)
+3. Generate OSM weights for OD pair generation
+4. Generate OD pairs (20k and 40k agents)
+5. Run all simulations (base, extended 20k, extended 40k)
+6. Generate metrics from simulation results
+7. Generate all visualizations (dashboard, maps)
+8. Open all visualizations in your browser
+
+**Requirements:**
+- Python 3.8+ (automatically checked and dependencies installed)
+- Java 21+ (required for MATSim simulations)
+- Maven (included via `mvnw` wrapper)
+
+The script will automatically:
+- Create Python virtual environment if it doesn't exist
+- Install Python packages from `requirements.txt` if needed
+- Generate all required files (networks, OD pairs, weights) if missing
+- Run simulations if results don't exist
+
 ## Project Goal
 
 This project aims to create a **reality-based cycling simulation** for Paris arrondissements 1-4 using the **MATSim agent algorithm** and compare the simulation results with **Geovelo's actual cycling volumes**.
@@ -44,45 +74,31 @@ This project aims to create a **reality-based cycling simulation** for Paris arr
 **Output:**
 - `output/output_links.csv.gz` - Simulation link-level traffic volumes
 
-## Usage
+## Manual Usage (Advanced)
 
-### 1. Run Simulation
+If you want to run individual components manually:
+
+### Run Base Simulation
 
 ```bash
 ./mvnw exec:java -Dexec.mainClass="org.matsim.project.paris.RunParisCyclingSimulation"
 ```
 
-### 2. Extract Results
+### Generate Metrics
 
 ```bash
-./mvnw exec:java -Dexec.mainClass="org.matsim.project.paris.EventsToLinkVolumes" \
-  -Dexec.args="output/ITERS/it.0/0.events.xml.gz network_sectiongraph_connected.xml output/output_links.csv.gz bike"
-```
-
-### 3. Generate Dashboard
-
-```bash
+python3 generate_metrics.py
 python3 metrics_dashboard.py
 ```
 
-Open `metrics_dashboard.html` in your browser to compare:
-- **MATSim Agents Simulation** results
-- **Reference (Geovelo aggregate)** data
-- Comparison metrics (correlations, MAE, etc.)
-
-### 4. Open All Visualizations (Quick Start)
-
-To open all visualizations (dashboard, main map, and test routes map) at once:
+### Generate Individual Visualizations
 
 ```bash
-./open_all_visualizations.sh
+python3 visualize_map.py          # Comparison map
+python3 visualize_test_routes.py  # Test routes map
+python3 visualize_40k_simulation.py  # 40k simulation map
+python3 visualize_dual_simulation.py  # Dual simulation comparison
 ```
-
-This will:
-1. Generate the metrics dashboard (`metrics_dashboard.html`)
-2. Generate the main comparison map (`comparison_map.html`)
-3. Generate the test routes map (`test_routes_map.html`)
-4. Open all three in your browser (three tabs)
 
 ## Objective
 

@@ -42,6 +42,9 @@ venv/
 # Output directories (simulation results)
 output/
 output_test/
+output_extended/
+output_extended_20k/
+output_extended_40k/
 
 # Large data files
 *.pbf
@@ -49,7 +52,10 @@ output_test/
 data/osm/
 
 # Generated network files (can be regenerated)
-*_connected*
+network_sectiongraph_connected.xml
+network_sectiongraph_extended.xml
+network_sectiongraph_*_section_mapping.csv
+osm_section_mapping.csv
 
 # Generated HTML files (can be regenerated)
 *.html
@@ -60,6 +66,20 @@ metrics_dashboard.html
 # Log files
 *.log
 simulation.log
+
+# OSM data cache and weights
+.osm_data_cache.json
+osm_zone_weights*.csv
+osm_node_weights*.csv
+
+# Generated OD pairs
+extended_od_pairs*.csv
+
+# Generated metrics
+metrics.json
+
+# Generated component data
+largest_component*.json
 
 # Backup files
 *.backup

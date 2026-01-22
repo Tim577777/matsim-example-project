@@ -1,0 +1,46 @@
+<?xml version="1.0" ?>
+<!DOCTYPE config SYSTEM "http://www.matsim.org/files/dtd/config_v2.dtd">
+<config>
+	<module name="global">
+		<param name="randomSeed" value="12345" />
+		<param name="coordinateSystem" value="EPSG:4326" />
+	</module>
+	<module name="network">
+    <param name="inputNetworkFile" value="network_sectiongraph_extended.xml" />
+	</module>
+	<!-- Population is loaded from extended_od_pairs.csv by RunExtendedNetworkSimulation -->
+	<module name="controller">
+		<param name="outputDirectory" value="./output_extended" />
+		<param name="lastIteration" value="0" />
+	</module>
+	<module name="planCalcScore">
+		<parameterset type="activityParams">
+			<param name="activityType" value="origin" />
+			<param name="typicalDuration" value="12:00:00" />
+		</parameterset>
+		<parameterset type="activityParams">
+			<param name="activityType" value="destination" />
+			<param name="typicalDuration" value="12:00:00" />
+		</parameterset>
+	</module>
+	<module name="routing">
+		<param name="networkModes" value="bike" />
+		<param name="networkRouteConsistencyCheck" value="disable" />
+		<param name="accessEgressType" value="accessEgressModeToLink" />
+	</module>
+	<module name="qsim">
+		<param name="mainMode" value="bike" />
+	</module>
+	<module name="strategy">
+		<parameterset type="strategysettings" >
+			<param name="strategyName" value="ReRoute" />
+			<param name="weight" value="1.0" />
+		</parameterset>
+	</module>
+	<module name="bicycle">
+		<param name="marginalUtilityOfInfrastructure_m" value="-0.0002" />
+		<param name="marginalUtilityOfComfort_m" value="-0.0002" />
+		<param name="marginalUtilityOfGradient_m_100m" value="-0.02" />
+	</module>
+</config>
+

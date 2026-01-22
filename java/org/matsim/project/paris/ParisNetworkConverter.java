@@ -27,6 +27,27 @@ public class ParisNetworkConverter {
     private static final double DEFAULT_CAPACITY = 1000.0; // vehicles per hour
     private static final String BICYCLE_MODE = "bike";
     
+    // Base speed constants for different road types (in m/s)
+    private static final double BASE_SPEED_PRIMARY = 5.0; // 18 km/h - primary/secondary/tertiary roads
+    private static final double BASE_SPEED_RESIDENTIAL = 3.89; // 14 km/h - residential streets
+    private static final double BASE_SPEED_SERVICE = 3.89; // 14 km/h - service roads
+    private static final double BASE_SPEED_LIVING_STREET = 3.33; // 12 km/h - living streets
+    private static final double BASE_SPEED_PEDESTRIAN = 2.78; // 10 km/h - pedestrian streets
+    private static final double BASE_SPEED_CYCLEWAY = 5.56; // 20 km/h - cycleway
+    private static final double BASE_SPEED_DEFAULT = 4.17; // 15 km/h - unclassified/default
+    
+    // Facility bonuses/penalties (in m/s)
+    private static final double BONUS_DSC = 0.56; // +2 km/h for dedicated cycle path
+    private static final double PENALTY_BICYCLE_NO = -0.28; // -1 km/h for no bicycle facility
+    
+    // Cyclability bonuses/penalties (in m/s)
+    private static final double BONUS_CYCLABILITY_3 = 0.28; // +1 km/h for good infrastructure
+    private static final double PENALTY_CYCLABILITY_1 = -0.28; // -1 km/h for poor infrastructure
+    
+    // Speed limits
+    private static final double MIN_SPEED = 2.78; // 10 km/h minimum
+    private static final double MAX_SPEED = 5.56; // 20 km/h maximum
+    
     // Node merging tolerance: ~10 meters in WGS84 coordinates (approximately 0.0001 degrees)
     private static final double NODE_MERGE_TOLERANCE = 0.0001;
     // Dead-end connection threshold: 50 meters (in meters, not degrees)
@@ -36,6 +57,7 @@ public class ParisNetworkConverter {
     private final String outputNetworkPath;
     private final String[] arrondissements;
     private final Map<String, Id<Link>> sectionIdToLinkId = new HashMap<>();
+    private final Map<Id<Link>, String> linkIdToSectionId = new HashMap<>(); // Reverse mapping: link -> section
     private final Map<String, Node> coordToNode = new HashMap<>();
     private final Map<String, Node> osmNodeIdToNode = new HashMap<>(); // OSM node ID -> MATSim node
     private final List<Node> allNodes = new ArrayList<>(); // Track all nodes for post-processing
@@ -75,6 +97,11 @@ public class ParisNetworkConverter {
             int geometryIndex = findColumnIndex(headers, "geometry");
             int lengthIndex = findColumnIndex(headers, "section_length");
             int nodesIndex = findColumnIndex(headers, "nodes");
+            int facilityLeftIndex = findColumnIndex(headers, "facility_left");
+            int facilityRightIndex = findColumnIndex(headers, "facility_right");
+            int roadTypeIndex = findColumnIndex(headers, "road_type");
+            int cyclabilityLeftIndex = findColumnIndex(headers, "cyclability_left");
+            int cyclabilityRightIndex = findColumnIndex(headers, "cyclability_right");
 
             if (cityNameIndex == -1 || idIndex == -1 || geometryIndex == -1 || lengthIndex == -1) {
                 throw new IOException("Required columns not found in CSV");
@@ -111,6 +138,22 @@ public class ParisNetworkConverter {
                 String sectionId = fields[idIndex].replace("\"", "");
                 String geometry = fields[geometryIndex].replace("\"", "");
                 String nodesStr = nodesIndex >= 0 ? fields[nodesIndex].replace("\"", "") : "";
+                
+                // Read section properties for speed calculation
+                String facilityLeft = (facilityLeftIndex >= 0 && facilityLeftIndex < fields.length) 
+                    ? fields[facilityLeftIndex].replace("\"", "") : "";
+                String facilityRight = (facilityRightIndex >= 0 && facilityRightIndex < fields.length) 
+                    ? fields[facilityRightIndex].replace("\"", "") : "";
+                String roadType = (roadTypeIndex >= 0 && roadTypeIndex < fields.length) 
+                    ? fields[roadTypeIndex].replace("\"", "") : "";
+                String cyclabilityLeft = (cyclabilityLeftIndex >= 0 && cyclabilityLeftIndex < fields.length) 
+                    ? fields[cyclabilityLeftIndex].replace("\"", "") : "";
+                String cyclabilityRight = (cyclabilityRightIndex >= 0 && cyclabilityRightIndex < fields.length) 
+                    ? fields[cyclabilityRightIndex].replace("\"", "") : "";
+                
+                // Calculate bicycle speed based on section properties
+                double bicycleSpeed = calculateBicycleSpeed(facilityLeft, facilityRight, roadType, 
+                                                          cyclabilityLeft, cyclabilityRight);
 
                 // Parse LINESTRING geometry
                 List<Coord> coords = parseLinestring(geometry);
@@ -162,19 +205,25 @@ public class ParisNetworkConverter {
                     }
                     Link link = factory.createLink(linkId, fromNode, toNode);
                     link.setLength(segmentLength);
-                    link.setFreespeed(DEFAULT_BICYCLE_SPEED);
+                    link.setFreespeed(bicycleSpeed); // Use calculated speed based on section properties
                     link.setCapacity(DEFAULT_CAPACITY);
                     link.setAllowedModes(Set.of(BICYCLE_MODE, "car", "walk"));
                     network.addLink(link);
+                    
+                    // Map forward link to section
+                    linkIdToSectionId.put(linkId, sectionId);
 
                     // Create backward link (for bikes)
                     Id<Link> reverseLinkId = Id.create("link_" + linkCounter++ + "_rev", Link.class);
                     Link reverseLink = factory.createLink(reverseLinkId, toNode, fromNode);
                     reverseLink.setLength(segmentLength);
-                    reverseLink.setFreespeed(DEFAULT_BICYCLE_SPEED);
+                    reverseLink.setFreespeed(bicycleSpeed); // Use calculated speed based on section properties
                     reverseLink.setCapacity(DEFAULT_CAPACITY);
                     reverseLink.setAllowedModes(Set.of(BICYCLE_MODE, "car", "walk"));
                     network.addLink(reverseLink);
+                    
+                    // Map reverse link to same section
+                    linkIdToSectionId.put(reverseLinkId, sectionId);
                 }
                 
                 if (firstLinkId != null) {
@@ -220,15 +269,30 @@ public class ParisNetworkConverter {
         org.matsim.core.network.io.NetworkWriter writer = new org.matsim.core.network.io.NetworkWriter(network);
         writer.write(outputNetworkPath);
 
-        // Write section ID to link ID mapping (only sections that are in the filtered network)
+        // Write section ID to link ID mapping (include ALL links that map to sections, including reverse links)
         String mappingPath = outputNetworkPath.replace(".xml", "_section_mapping.csv");
         try (java.io.FileWriter mappingWriter = new java.io.FileWriter(mappingPath)) {
             mappingWriter.write("section_id,link_id\n");
-            for (Map.Entry<String, Id<Link>> entry : sectionIdToLinkId.entrySet()) {
-                mappingWriter.write(entry.getKey() + "," + entry.getValue() + "\n");
+            
+            // Write all links that map to sections (including reverse links)
+            Set<String> writtenSections = new HashSet<>();
+            for (Map.Entry<Id<Link>, String> entry : linkIdToSectionId.entrySet()) {
+                Id<Link> linkId = entry.getKey();
+                String sectionId = entry.getValue();
+                
+                // Only write if link is still in network (after filtering)
+                if (network.getLinks().containsKey(linkId)) {
+                    mappingWriter.write(sectionId + "," + linkId + "\n");
+                    writtenSections.add(sectionId);
             }
         }
-        System.out.println("Section mapping written to: " + mappingPath + " (" + sectionIdToLinkId.size() + " sections)");
+            
+            System.out.println("Section mapping written: " + writtenSections.size() + " unique sections, " + 
+                linkIdToSectionId.entrySet().stream()
+                    .filter(e -> network.getLinks().containsKey(e.getKey()))
+                    .count() + " total link-section pairs (including reverse links)");
+        }
+        System.out.println("Section mapping written to: " + mappingPath);
 
         System.out.println("Conversion complete!");
     }
@@ -682,6 +746,79 @@ public class ParisNetworkConverter {
         }
         
         return nearest;
+    }
+    
+    /**
+     * Calculates bicycle speed based on section properties.
+     * New logic: road_type sets base speed, facility and cyclability add bonuses/penalties.
+     */
+    private double calculateBicycleSpeed(String facilityLeft, String facilityRight, 
+                                         String roadType, String cyclabilityLeft, String cyclabilityRight) {
+        // Step 1: Determine base speed from road_type
+        double baseSpeed = BASE_SPEED_DEFAULT; // default 15 km/h
+        
+        if (roadType != null && !roadType.isEmpty()) {
+            switch (roadType.toLowerCase()) {
+                case "primary":
+                case "secondary":
+                case "tertiary":
+                    baseSpeed = BASE_SPEED_PRIMARY; // 18 km/h
+                    break;
+                case "residential":
+                    baseSpeed = BASE_SPEED_RESIDENTIAL; // 14 km/h
+                    break;
+                case "service":
+                    baseSpeed = BASE_SPEED_SERVICE; // 14 km/h
+                    break;
+                case "living_street":
+                    baseSpeed = BASE_SPEED_LIVING_STREET; // 12 km/h
+                    break;
+                case "pedestrian":
+                    baseSpeed = BASE_SPEED_PEDESTRIAN; // 10 km/h
+                    break;
+                case "cycleway":
+                    baseSpeed = BASE_SPEED_CYCLEWAY; // 20 km/h
+                    break;
+                case "unclassified":
+                default:
+                    baseSpeed = BASE_SPEED_DEFAULT; // 15 km/h
+                    break;
+            }
+        }
+        
+        // Step 2: Apply facility bonus/penalty
+        double facilityBonus = 0.0;
+        if ("DSC".equals(facilityLeft) || "DSC".equals(facilityRight)) {
+            facilityBonus = BONUS_DSC; // +2 km/h
+        } else if ("bicycle_no".equals(facilityLeft) || "bicycle_no".equals(facilityRight)) {
+            facilityBonus = PENALTY_BICYCLE_NO; // -1 km/h
+        }
+        
+        // Step 3: Apply cyclability bonus/penalty
+        double cyclabilityBonus = 0.0;
+        try {
+            int cyclability = 2; // default
+            if (cyclabilityLeft != null && !cyclabilityLeft.isEmpty()) {
+                cyclability = Math.max(cyclability, Integer.parseInt(cyclabilityLeft.trim()));
+            }
+            if (cyclabilityRight != null && !cyclabilityRight.isEmpty()) {
+                cyclability = Math.max(cyclability, Integer.parseInt(cyclabilityRight.trim()));
+            }
+            
+            if (cyclability == 3) {
+                cyclabilityBonus = BONUS_CYCLABILITY_3; // +1 km/h
+            } else if (cyclability == 1) {
+                cyclabilityBonus = PENALTY_CYCLABILITY_1; // -1 km/h
+            }
+        } catch (NumberFormatException e) {
+            // Ignore parsing errors
+        }
+        
+        // Step 4: Calculate final speed and clamp to limits
+        double finalSpeed = baseSpeed + facilityBonus + cyclabilityBonus;
+        finalSpeed = Math.max(MIN_SPEED, Math.min(MAX_SPEED, finalSpeed));
+        
+        return finalSpeed;
     }
     
     /**
